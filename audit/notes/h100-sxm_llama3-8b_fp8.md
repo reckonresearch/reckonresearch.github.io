@@ -1,0 +1,86 @@
+<!-- berth-audit:header written by berth, not by the model -->
+# Audit note: h100-sxm_llama3-8b_fp8
+
+| | |
+| --- | --- |
+| cell | `h100-sxm_llama3-8b_fp8` |
+| file | `data/measured/h100-sxm_llama3-8b_fp8.jsonl` |
+| raw_md5 | `3fec180ca2b322d96b5756712fddaceb` |
+| model | `claude-opus-5-5` |
+| generated | 2026-11-28 |
+| link base | repository root |
+| schema | [schema 5](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "schema") |
+| source | [measured](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "label_source") |
+| precision | [fp8](data/measured/manifest.json#L66 "label_precision") |
+| batch sizes | [1, 4, 8, 16, 32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "batch_sizes") |
+| prompt tokens | [513, 2049, 7681 tokens](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "prompt_tokens") |
+| output tokens | [128, 256 tokens](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "output_tokens") |
+
+Every figure in the body is a cited row of the facts table, written exactly as the table writes it. Each link opens the first source line. Links are relative to the repository root. Reproduce the table with `berth audit h100-sxm_llama3-8b_fp8 --facts-only`.
+<!-- /berth-audit:header -->
+
+## What the run shows
+
+The cell holds 60 records [record_count](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1) (measured) measured on h100-sxm [label_silicon](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1) (captured) running llama3-8b [label_model](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1) (measured). The silicon identity was captured [label_silicon_provenance](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1) (captured) from the run itself.
+
+Each configuration holds 2 records [records_per_config_min](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured), and every median in this note is taken over only those records. The lowest median time to first token is 51.9 ms [summary_ttft_median_low](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured) at batch 1, 513 prompt tokens, 128 output tokens [config_b1_p513_o128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured). The highest is 6.65 s [summary_ttft_median_high](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15) (measured) at batch 32, 7681 prompt tokens, 256 output tokens [config_b32_p7681_o256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15) (measured).
+
+Median time per output token runs from 6.82 ms [summary_tpot_median_low](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured) at batch 1, 513 prompt tokens, 128 output tokens [config_b1_p513_o128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured) up to 36.5 ms [summary_tpot_median_high](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15) (measured) at batch 32, 7681 prompt tokens, 256 output tokens [config_b32_p7681_o256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15) (measured).
+
+Repeated records do not agree closely everywhere. The widest spread in time to first token is 25.8% [spread_ttft_widest](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured) at batch 1, 513 prompt tokens, 128 output tokens [config_b1_p513_o128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8) (measured). The widest spread in time per output token is 41.9% [spread_tpot_widest](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9) (measured) at batch 16, 513 prompt tokens, 128 output tokens [config_b16_p513_o128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9) (measured).
+
+## What the run does not show
+
+The records do not show the following:
+- Power: power draw was not recorded [absent_power](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1).
+- Quality: output quality was not recorded [absent_quality](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1).
+- Latency distribution: per-request timing was not recorded [absent_per_request](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1). Each record is an aggregate, so tail latency cannot be read from this cell.
+
+With so few records behind each median, a single outlier can move any configuration's figure.
+
+## Where this stops
+
+This note covers only the cell file whose source hash before migration is 3fec180ca2b322d96b5756712fddaceb [label_raw_md5](data/measured/manifest.json#L70) (manifest). It says nothing about other silicon, other models, or later runs. The configuration table appended below holds every per-configuration figure.
+
+## Unverified
+
+The wide spreads at small prompt lengths may reflect warm-up effects or scheduler noise rather than real behaviour, but the records do not say which.
+
+<!-- berth-audit:appendix written by berth, not by the model -->
+## Every configuration
+
+One row per configuration, from the facts table. Each figure links to the first source line of its configuration; hover a link for its fact id. Provenance of every figure in this table: measured.
+
+| batch | prompt tokens | output tokens | median TTFT | median TPOT |
+| ---: | ---: | ---: | ---: | ---: |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8 "config_b1_p513_o128") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8 "config_b1_p513_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8 "config_b1_p513_o128") | [51.9 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8 "ttft_median_b1_p513_o128") | [6.82 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L8 "tpot_median_b1_p513_o128") |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L23 "config_b1_p513_o256") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L23 "config_b1_p513_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L23 "config_b1_p513_o256") | [59.1 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L23 "ttft_median_b1_p513_o256") | [7.52 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L23 "tpot_median_b1_p513_o256") |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "config_b1_p2049_o128") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "config_b1_p2049_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "config_b1_p2049_o128") | [104 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "ttft_median_b1_p2049_o128") | [7.40 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L1 "tpot_median_b1_p2049_o128") |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L7 "config_b1_p2049_o256") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L7 "config_b1_p2049_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L7 "config_b1_p2049_o256") | [93.4 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L7 "ttft_median_b1_p2049_o256") | [7.20 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L7 "tpot_median_b1_p2049_o256") |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L29 "config_b1_p7681_o128") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L29 "config_b1_p7681_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L29 "config_b1_p7681_o128") | [268 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L29 "ttft_median_b1_p7681_o128") | [7.91 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L29 "tpot_median_b1_p7681_o128") |
+| [1](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L24 "config_b1_p7681_o256") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L24 "config_b1_p7681_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L24 "config_b1_p7681_o256") | [272 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L24 "ttft_median_b1_p7681_o256") | [7.98 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L24 "tpot_median_b1_p7681_o256") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L33 "config_b4_p513_o128") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L33 "config_b4_p513_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L33 "config_b4_p513_o128") | [111 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L33 "ttft_median_b4_p513_o128") | [8.74 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L33 "tpot_median_b4_p513_o128") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L5 "config_b4_p513_o256") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L5 "config_b4_p513_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L5 "config_b4_p513_o256") | [112 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L5 "ttft_median_b4_p513_o256") | [8.67 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L5 "tpot_median_b4_p513_o256") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L6 "config_b4_p2049_o128") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L6 "config_b4_p2049_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L6 "config_b4_p2049_o128") | [245 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L6 "ttft_median_b4_p2049_o128") | [9.76 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L6 "tpot_median_b4_p2049_o128") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L26 "config_b4_p2049_o256") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L26 "config_b4_p2049_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L26 "config_b4_p2049_o256") | [243 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L26 "ttft_median_b4_p2049_o256") | [9.69 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L26 "tpot_median_b4_p2049_o256") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L27 "config_b4_p7681_o128") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L27 "config_b4_p7681_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L27 "config_b4_p7681_o128") | [900 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L27 "ttft_median_b4_p7681_o128") | [11.1 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L27 "tpot_median_b4_p7681_o128") |
+| [4](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L28 "config_b4_p7681_o256") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L28 "config_b4_p7681_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L28 "config_b4_p7681_o256") | [914 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L28 "ttft_median_b4_p7681_o256") | [11.1 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L28 "tpot_median_b4_p7681_o256") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L46 "config_b8_p513_o128") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L46 "config_b8_p513_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L46 "config_b8_p513_o128") | [166 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L46 "ttft_median_b8_p513_o128") | [9.93 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L46 "tpot_median_b8_p513_o128") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L31 "config_b8_p513_o256") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L31 "config_b8_p513_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L31 "config_b8_p513_o256") | [171 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L31 "ttft_median_b8_p513_o256") | [10.5 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L31 "tpot_median_b8_p513_o256") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L4 "config_b8_p2049_o128") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L4 "config_b8_p2049_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L4 "config_b8_p2049_o128") | [427 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L4 "ttft_median_b8_p2049_o128") | [11.7 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L4 "tpot_median_b8_p2049_o128") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L19 "config_b8_p2049_o256") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L19 "config_b8_p2049_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L19 "config_b8_p2049_o256") | [431 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L19 "ttft_median_b8_p2049_o256") | [12.0 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L19 "tpot_median_b8_p2049_o256") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L2 "config_b8_p7681_o128") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L2 "config_b8_p7681_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L2 "config_b8_p7681_o128") | [1.67 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L2 "ttft_median_b8_p7681_o128") | [13.3 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L2 "tpot_median_b8_p7681_o128") |
+| [8](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L54 "config_b8_p7681_o256") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L54 "config_b8_p7681_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L54 "config_b8_p7681_o256") | [1.66 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L54 "ttft_median_b8_p7681_o256") | [15.2 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L54 "tpot_median_b8_p7681_o256") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9 "config_b16_p513_o128") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9 "config_b16_p513_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9 "config_b16_p513_o128") | [256 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9 "ttft_median_b16_p513_o128") | [10.4 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L9 "tpot_median_b16_p513_o128") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L16 "config_b16_p513_o256") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L16 "config_b16_p513_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L16 "config_b16_p513_o256") | [260 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L16 "ttft_median_b16_p513_o256") | [13.3 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L16 "tpot_median_b16_p513_o256") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L52 "config_b16_p2049_o128") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L52 "config_b16_p2049_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L52 "config_b16_p2049_o128") | [804 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L52 "ttft_median_b16_p2049_o128") | [15.2 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L52 "tpot_median_b16_p2049_o128") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L48 "config_b16_p2049_o256") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L48 "config_b16_p2049_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L48 "config_b16_p2049_o256") | [815 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L48 "ttft_median_b16_p2049_o256") | [15.6 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L48 "tpot_median_b16_p2049_o256") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L17 "config_b16_p7681_o128") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L17 "config_b16_p7681_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L17 "config_b16_p7681_o128") | [3.27 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L17 "ttft_median_b16_p7681_o128") | [23.7 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L17 "tpot_median_b16_p7681_o128") |
+| [16](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L32 "config_b16_p7681_o256") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L32 "config_b16_p7681_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L32 "config_b16_p7681_o256") | [3.28 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L32 "ttft_median_b16_p7681_o256") | [23.6 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L32 "tpot_median_b16_p7681_o256") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L39 "config_b32_p513_o128") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L39 "config_b32_p513_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L39 "config_b32_p513_o128") | [473 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L39 "ttft_median_b32_p513_o128") | [17.8 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L39 "tpot_median_b32_p513_o128") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L11 "config_b32_p513_o256") | [513](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L11 "config_b32_p513_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L11 "config_b32_p513_o256") | [472 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L11 "ttft_median_b32_p513_o256") | [16.9 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L11 "tpot_median_b32_p513_o256") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L34 "config_b32_p2049_o128") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L34 "config_b32_p2049_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L34 "config_b32_p2049_o128") | [1.57 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L34 "ttft_median_b32_p2049_o128") | [22.7 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L34 "tpot_median_b32_p2049_o128") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L10 "config_b32_p2049_o256") | [2049](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L10 "config_b32_p2049_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L10 "config_b32_p2049_o256") | [1.58 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L10 "ttft_median_b32_p2049_o256") | [18.9 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L10 "tpot_median_b32_p2049_o256") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L14 "config_b32_p7681_o128") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L14 "config_b32_p7681_o128") | [128](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L14 "config_b32_p7681_o128") | [6.56 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L14 "ttft_median_b32_p7681_o128") | [35.4 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L14 "tpot_median_b32_p7681_o128") |
+| [32](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15 "config_b32_p7681_o256") | [7681](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15 "config_b32_p7681_o256") | [256](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15 "config_b32_p7681_o256") | [6.65 s](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15 "ttft_median_b32_p7681_o256") | [36.5 ms](data/measured/h100-sxm_llama3-8b_fp8.jsonl#L15 "tpot_median_b32_p7681_o256") |
+<!-- /berth-audit:appendix -->
