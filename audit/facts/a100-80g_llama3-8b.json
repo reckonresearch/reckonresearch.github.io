@@ -1,0 +1,3747 @@
+{
+  "cell": "a100-80g_llama3-8b",
+  "facts": [
+    {
+      "display": "60 records",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "record_count",
+      "kind": "record",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "records",
+      "what": "number of records in the cell file"
+    },
+    {
+      "display": "schema 5",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "schema",
+      "kind": "record",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "record schema number"
+    },
+    {
+      "display": "1, 4, 8, 16, 32",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "batch_sizes",
+      "kind": "record",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "distinct batch sizes"
+    },
+    {
+      "display": "513, 2049, 7681 tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "prompt_tokens",
+      "kind": "record",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "tokens",
+      "what": "distinct avg_prompt_tokens values"
+    },
+    {
+      "display": "128, 256 tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "output_tokens",
+      "kind": "record",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "tokens",
+      "what": "distinct avg_output_tokens values"
+    },
+    {
+      "display": "batch 1, 513 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p513_o128",
+      "kind": "record",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "90.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "90.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "90.4 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p513_o128",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 1, 513 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p513_o256",
+      "kind": "record",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "88.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "88.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "89.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p513_o256",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 1, 2049 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p2049_o128",
+      "kind": "record",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "185 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "183 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "187 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 1, 2049 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p2049_o256",
+      "kind": "record",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "190 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "189 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "191 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        7,
+        38
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 1, 7681 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p7681_o128",
+      "kind": "record",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "625 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "623 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "626 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        29,
+        44
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 1, 7681 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b1_p7681_o256",
+      "kind": "record",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "640 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "639 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "640 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b1_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        24,
+        47
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 1, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 4, 513 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p513_o128",
+      "kind": "record",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "194 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "193 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "195 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p513_o128",
+      "kind": "derived",
+      "lines": [
+        33,
+        41
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 4, 513 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p513_o256",
+      "kind": "record",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "194 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "194 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "194 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "10.8 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p513_o256",
+      "kind": "derived",
+      "lines": [
+        5,
+        13
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 4, 2049 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p2049_o128",
+      "kind": "record",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "581 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "579 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "582 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        6,
+        18
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 4, 2049 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p2049_o256",
+      "kind": "record",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "579 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "576 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "583 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        26,
+        49
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 4, 7681 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p7681_o128",
+      "kind": "record",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "2.02 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "2.01 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "2.02 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "15.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "15.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "15.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        27,
+        43
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 4, 7681 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b4_p7681_o256",
+      "kind": "record",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "2.02 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "2.02 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "2.02 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.3 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b4_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        28,
+        57
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 4, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 8, 513 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p513_o128",
+      "kind": "record",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "324 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "320 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "327 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "10.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p513_o128",
+      "kind": "derived",
+      "lines": [
+        46,
+        53
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 8, 513 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p513_o256",
+      "kind": "record",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "320 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "318 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "323 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.1 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p513_o256",
+      "kind": "derived",
+      "lines": [
+        31,
+        40
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 8, 2049 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p2049_o128",
+      "kind": "record",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.10 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.10 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.11 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        4,
+        37
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 8, 2049 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p2049_o256",
+      "kind": "record",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.11 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.11 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.11 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "12.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "12.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "12.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        19,
+        51
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 8, 7681 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p7681_o128",
+      "kind": "record",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "3.20 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "3.18 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "3.23 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "26.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "26.4 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "26.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 8, 7681 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b8_p7681_o256",
+      "kind": "record",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "3.22 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "3.22 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "3.22 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "21.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "21.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "21.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b8_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        54,
+        59
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 8, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 16, 513 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p513_o128",
+      "kind": "record",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "568 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "566 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "570 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p513_o128",
+      "kind": "derived",
+      "lines": [
+        9,
+        22
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 16, 513 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p513_o256",
+      "kind": "record",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "570 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "566 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "574 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_ttft_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p513_o256",
+      "kind": "derived",
+      "lines": [
+        16,
+        30
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 16, 2049 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p2049_o128",
+      "kind": "record",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.72 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.71 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.73 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "17.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "17.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "17.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        52,
+        55
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 16, 2049 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p2049_o256",
+      "kind": "record",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.72 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.72 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.72 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "15.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "15.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "15.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        48,
+        56
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 16, 7681 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p7681_o128",
+      "kind": "record",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "5.68 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "5.68 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "5.69 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "49.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "49.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "49.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        17,
+        42
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 16, 7681 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b16_p7681_o256",
+      "kind": "record",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "5.68 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "5.67 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "5.69 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "35.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "35.4 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "35.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b16_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        32,
+        36
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 16, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 32, 513 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p513_o128",
+      "kind": "record",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.05 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.04 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "1.05 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "14.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "14.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "14.0 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p513_o128",
+      "kind": "derived",
+      "lines": [
+        39,
+        50
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 32, 513 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p513_o256",
+      "kind": "record",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "1.04 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.03 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "1.04 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "14.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p513_o256",
+      "kind": "derived",
+      "lines": [
+        11,
+        45
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 32, 2049 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p2049_o128",
+      "kind": "record",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "2.85 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "2.84 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "2.86 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "30.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "30.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "30.2 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p2049_o128",
+      "kind": "derived",
+      "lines": [
+        34,
+        35
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 32, 2049 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p2049_o256",
+      "kind": "record",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "2.83 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "2.83 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "2.84 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "24.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "24.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "24.7 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p2049_o256",
+      "kind": "derived",
+      "lines": [
+        10,
+        12
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 2049 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "batch 32, 7681 prompt tokens, 128 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p7681_o128",
+      "kind": "record",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "101 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "101 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "102 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p7681_o128",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "batch 32, 7681 prompt tokens, 256 output tokens",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "config_b32_p7681_o256",
+      "kind": "record",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "one configuration, 2 records"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_median_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "median of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_min_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "min of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "ttft_max_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "s",
+      "what": "max of measured_ttft_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "69.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_median_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "median of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "69.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_min_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "min of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "69.5 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "tpot_max_b32_p7681_o256",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "unit": "ms",
+      "what": "max of measured_tpot_ms over the records at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "display": "2 records",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "records_per_config_min",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "records",
+      "what": "records per configuration, the same at every configuration; each median, minimum and maximum is taken over one configuration's records"
+    },
+    {
+      "display": "2 records",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "records_per_config_max",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "unit": "records",
+      "what": "records per configuration, the same at every configuration; each median, minimum and maximum is taken over one configuration's records"
+    },
+    {
+      "config": "config_b1_p2049_o128",
+      "display": "2.18%",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "spread_ttft_widest",
+      "kind": "derived",
+      "lines": [
+        1,
+        3
+      ],
+      "provenance": "measured",
+      "unit": "%",
+      "what": "widest relative spread of measured_ttft_ms between repeated records at one configuration, (maximum - minimum) / median, across every configuration with more than one record; it is at batch 1, 2049 prompt tokens, 128 output tokens"
+    },
+    {
+      "config": "config_b8_p7681_o128",
+      "display": "0.584%",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "spread_tpot_widest",
+      "kind": "derived",
+      "lines": [
+        2,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "%",
+      "what": "widest relative spread of measured_tpot_ms between repeated records at one configuration, (maximum - minimum) / median, across every configuration with more than one record; it is at batch 8, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "config": "config_b1_p513_o256",
+      "display": "88.9 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "summary_ttft_median_low",
+      "kind": "derived",
+      "lines": [
+        23,
+        58
+      ],
+      "provenance": "measured",
+      "selects": "ttft_median_b1_p513_o256",
+      "unit": "ms",
+      "what": "lowest median TTFT across configurations, at batch 1, 513 prompt tokens, 256 output tokens"
+    },
+    {
+      "config": "config_b32_p7681_o256",
+      "display": "11.0 s",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "summary_ttft_median_high",
+      "kind": "derived",
+      "lines": [
+        15,
+        20
+      ],
+      "provenance": "measured",
+      "selects": "ttft_median_b32_p7681_o256",
+      "unit": "s",
+      "what": "highest median TTFT across configurations, at batch 32, 7681 prompt tokens, 256 output tokens"
+    },
+    {
+      "config": "config_b1_p513_o128",
+      "display": "10.6 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "summary_tpot_median_low",
+      "kind": "derived",
+      "lines": [
+        8,
+        21
+      ],
+      "provenance": "measured",
+      "selects": "tpot_median_b1_p513_o128",
+      "unit": "ms",
+      "what": "lowest median TPOT across configurations, at batch 1, 513 prompt tokens, 128 output tokens"
+    },
+    {
+      "config": "config_b32_p7681_o128",
+      "display": "101 ms",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "summary_tpot_median_high",
+      "kind": "derived",
+      "lines": [
+        14,
+        25
+      ],
+      "provenance": "measured",
+      "selects": "tpot_median_b32_p7681_o128",
+      "unit": "ms",
+      "what": "highest median TPOT across configurations, at batch 32, 7681 prompt tokens, 128 output tokens"
+    },
+    {
+      "display": "measured",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "label_source",
+      "kind": "label",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "the source field on every record"
+    },
+    {
+      "display": "a100-80g",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "label_silicon",
+      "kind": "label",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "captured",
+      "unit": "",
+      "what": "the silicon field on every record"
+    },
+    {
+      "display": "llama3-8b",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "label_model",
+      "kind": "label",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "measured",
+      "unit": "",
+      "what": "the model_name field on every record"
+    },
+    {
+      "display": "captured",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "label_silicon_provenance",
+      "kind": "label",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "captured",
+      "unit": "",
+      "what": "how the silicon identity was established"
+    },
+    {
+      "display": "bf16",
+      "file": "data/measured/manifest.json",
+      "id": "label_precision",
+      "kind": "label",
+      "lines": [
+        10,
+        11,
+        12
+      ],
+      "provenance": "manifest",
+      "unit": "",
+      "what": "numeric precision as the manifest states it"
+    },
+    {
+      "display": "817515ef5f68735f15d7fab1ed7011c2",
+      "file": "data/measured/manifest.json",
+      "id": "label_raw_md5",
+      "kind": "label",
+      "lines": [
+        14
+      ],
+      "provenance": "manifest",
+      "unit": "",
+      "what": "md5 of the source file before migration to this schema"
+    },
+    {
+      "display": "power draw was not recorded",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "absent_power",
+      "kind": "absent",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "",
+      "unit": "",
+      "what": "power_w is null on every record"
+    },
+    {
+      "display": "output quality was not recorded",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "absent_quality",
+      "kind": "absent",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "",
+      "unit": "",
+      "what": "no field in the records holds output quality"
+    },
+    {
+      "display": "per-request timing was not recorded",
+      "file": "data/measured/a100-80g_llama3-8b.jsonl",
+      "id": "absent_per_request",
+      "kind": "absent",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "provenance": "",
+      "unit": "",
+      "what": "each record holds aggregate timings, not a per-request distribution"
+    }
+  ],
+  "file": "data/measured/a100-80g_llama3-8b.jsonl",
+  "manifest": "data/measured/manifest.json",
+  "raw_md5": "817515ef5f68735f15d7fab1ed7011c2",
+  "required": [
+    "absent_power",
+    "absent_quality",
+    "absent_per_request",
+    "summary_ttft_median_low",
+    "summary_ttft_median_high",
+    "summary_tpot_median_low",
+    "summary_tpot_median_high",
+    "spread_ttft_widest",
+    "spread_tpot_widest",
+    "records_per_config_min",
+    "record_count",
+    "label_silicon",
+    "label_model",
+    "label_silicon_provenance",
+    "label_raw_md5"
+  ]
+}

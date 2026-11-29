@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08152e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Reckon Research audit note: a figure-checked report on one AI hardware benchmark run." />
+    <title>Audit note | Reckon Research</title>
+    <link rel="icon" href="/audit/reckon-mark.png" type="image/png" />
+    <link
+      rel="preload"
+      href="/audit/fonts/playfair-display-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link
+      rel="preload"
+      href="/audit/fonts/source-serif-4-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link rel="preload" href="/audit/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/audit/fonts/jetbrains-mono-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          const theme = stored === "light" || stored === "dark" ? stored : preferred;
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch {
+          /* theme storage unavailable */
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/audit/assets/index-D2MS4XCf.js"></script>
+    <link rel="stylesheet" crossorigin href="/audit/assets/index-C5ZAyn3d.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
