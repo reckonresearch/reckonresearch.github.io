@@ -157,12 +157,14 @@ button{font:inherit}
   background:rgba(252,252,251,.96);
   border-bottom:var(--rule);
 }
+.site-header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--navy)}
 .header-inner{display:flex;align-items:center;gap:24px;height:68px}
 .brand{
   display:flex;align-items:center;gap:10px;flex:none;
   color:var(--navy);font-size:15px;font-weight:600;letter-spacing:-.01em;
 }
 .brand img{width:18px;height:21px}
+.brand-tag{margin-left:2px;padding-left:10px;border-left:1px solid var(--hair);font-family:var(--mono);font-size:8px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
 .nav-links{
   display:flex;align-items:center;gap:22px;
   margin-left:auto;list-style:none;
@@ -200,21 +202,22 @@ button{font:inherit}
 .mobile-panel a:first-child{border-top:0}
 
 /* Hero */
-.hero{padding:42px 0 48px}
+.hero{padding:42px 0 28px}
 .hero-grid{
   display:grid;grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr);
   gap:64px;align-items:start;
 }
 .kicker{
   display:flex;gap:12px;align-items:baseline;
-  font-family:var(--mono);font-size:12.5px;line-height:1.5;
+  font-family:var(--mono);font-size:12.5px;line-height:1.2;
   color:var(--navy);margin-bottom:22px;
 }
 .kicker .knum{color:var(--slate);flex:none}
+.kicker b{font-size:1.9em;line-height:1;letter-spacing:-.04em;color:var(--amber);font-weight:600;vertical-align:-.04em}
 h1{
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(2.4rem,4.4vw,4rem);
-  line-height:.98;letter-spacing:-.035em;color:var(--navy);
+  font-size:clamp(2.4rem,4.6vw,4.3rem);
+  line-height:.96;letter-spacing:-.035em;color:var(--navy);
   max-width:20ch;
 }
 h1 span{display:block}
@@ -251,24 +254,25 @@ h1 span{display:block}
 
 /* Record table */
 .record{
-  background:#fff;border:var(--rule);border-top:2px solid var(--navy);
-  border-radius:2px;padding:20px 20px 0;
+  background:var(--navy);border:1px solid rgba(252,252,251,.2);border-top:2px solid rgba(252,252,251,.85);
+  border-radius:2px;padding:20px 20px 0;color:var(--paper);
+  box-shadow:0 0 0 1px rgba(16,33,71,.04);
 }
 .record-head{
   display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
-  padding-bottom:12px;border-bottom:var(--rule);
+  padding-bottom:12px;border-bottom:1px solid rgba(252,252,251,.18);
 }
 .record-kicker{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--slate);
+  text-transform:uppercase;color:rgba(252,252,251,.62);
 }
 .record-title{
   margin-top:5px;font-family:var(--serif);font-size:22px;font-weight:600;
-  line-height:1.1;letter-spacing:-.015em;color:var(--navy);
+  line-height:1.1;letter-spacing:-.015em;color:var(--paper);
 }
 .record-meta{
   flex:none;font-family:var(--mono);font-size:9px;line-height:1.65;
-  color:var(--slate);text-align:right;
+  color:rgba(252,252,251,.65);text-align:right;
 }
 .record table{width:100%;border-collapse:collapse;table-layout:fixed}
 .record-mobile{display:none}
@@ -277,51 +281,52 @@ h1 span{display:block}
 .record col.c3{width:20%}
 .record col.c4{width:31%}
 .record th{
-  padding:9px 0 6px;border-bottom:var(--rule);
+  padding:9px 0 6px;border-bottom:1px solid rgba(252,252,251,.18);
   font-family:var(--mono);font-size:8.5px;font-weight:500;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--slate);
+  letter-spacing:.07em;text-transform:uppercase;color:rgba(252,252,251,.62);
   text-align:left;
 }
 .record th:nth-child(3){text-align:right;padding-right:10px}
 .record td{
-  padding:8px 0;border-bottom:var(--rule);
+  padding:8px 0;border-bottom:1px solid rgba(252,252,251,.14);
   font-size:12px;vertical-align:middle;
 }
-.record td.chip{font-weight:500;color:var(--navy);line-height:1.2}
-.record td.stack{font-family:var(--mono);font-size:9.5px;color:var(--slate)}
+.record td.chip{font-weight:500;color:var(--paper);line-height:1.2}
+.record td.stack{font-family:var(--mono);font-size:9.5px;color:rgba(252,252,251,.6)}
 .record td.cost{
   font-family:var(--mono);font-size:13px;font-weight:600;
-  color:var(--navy);text-align:right;padding-right:10px;
+  color:var(--paper);text-align:right;padding-right:10px;
 }
-.record td.prov{font-family:var(--mono);font-size:8.5px;line-height:1.25;color:var(--slate);padding-left:8px}
+.record td.prov{font-family:var(--mono);font-size:8.5px;line-height:1.25;color:rgba(252,252,251,.62);padding-left:8px}
 .record td.prov a{border-bottom:1px solid transparent}
-.record td.prov a:hover{border-color:var(--slate)}
+.record td.prov a:hover{border-color:var(--paper)}
 .record tr.your-row td{
-  background:var(--wash);border-bottom:0;padding:11px 10px;
+  background:rgba(252,252,251,.07);border-bottom:0;padding:11px 10px;
 }
-.your-row .your-label{font-weight:600;color:var(--navy);font-size:12px}
-.your-tag{display:inline-block;margin-left:7px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--slate);border:1px solid var(--hair);padding:1px 4px;vertical-align:1px}
+.your-row .your-label{font-weight:600;color:var(--paper);font-size:12px}
+.your-tag{display:inline-block;margin-left:7px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:rgba(252,252,251,.7);border:1px solid rgba(252,252,251,.28);padding:1px 4px;vertical-align:1px}
 .your-row .your-action{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:100%;font-family:var(--mono);font-size:10px;color:var(--navy);
+  width:100%;font-family:var(--mono);font-size:10px;color:var(--paper);
 }
-.your-row .your-action span:last-child{white-space:nowrap;border-bottom:1px solid rgba(16,33,71,.35)}
+.your-row .your-action span:last-child{white-space:nowrap;border-bottom:1px solid rgba(252,252,251,.35)}
 .record-foot{
   padding:9px 0 11px;font-family:var(--mono);font-size:8.5px;
-  line-height:1.65;color:var(--slate);
+  line-height:1.65;color:rgba(252,252,251,.58);
 }
 
 /* Sections */
-.section{padding:56px 0;border-top:var(--rule)}
+.section{padding:40px 0;border-top:var(--rule)}
 .section-grid{display:grid;grid-template-columns:52px minmax(0,1fr);gap:32px}
 .section-number{
   padding-top:7px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.03em;color:var(--navy);
+  letter-spacing:.08em;color:var(--navy);
 }
+.section-number::after{content:"";display:block;width:22px;height:1px;background:var(--navy);margin-top:7px}
 .section-body{min-width:0}
 h2{
   font-family:var(--serif);font-weight:600;
-  font-size:clamp(2rem,3.1vw,2.9rem);line-height:1.02;
+  font-size:clamp(2.1rem,3.3vw,3.1rem);line-height:1.02;
   letter-spacing:-.025em;color:var(--navy);margin-bottom:16px;
 }
 .lede{max-width:72ch;font-size:17.5px;line-height:1.55;color:var(--ink)}
@@ -332,25 +337,25 @@ h2{
 .finding{
   max-width:74ch;margin-top:4px;font-size:17px;line-height:1.55;color:var(--ink);
 }
-.chart-card{margin-top:28px;background:#fff;border:var(--rule);border-radius:2px}
+.chart-card{margin-top:28px;background:#fff;border:var(--rule);border-radius:2px;overflow:hidden}
 .chart-top{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  padding:13px 18px;border-bottom:var(--rule);
+  padding:13px 18px;background:var(--navy);border-bottom:1px solid rgba(252,252,251,.18);
 }
 .filter{
   display:inline-flex;align-items:center;min-height:26px;padding:0 9px;
-  border:var(--rule);border-radius:2px;background:var(--paper);
-  font-family:var(--mono);font-size:9.5px;color:var(--slate);
+  border:1px solid rgba(252,252,251,.28);border-radius:2px;background:transparent;
+  font-family:var(--mono);font-size:9.5px;color:rgba(252,252,251,.78);
 }
-.filter.selected{background:var(--navy);border-color:var(--navy);color:#fff}
-.filter-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--slate)}
-.chart-wrap{padding:10px 14px 0}
+.filter.selected{background:var(--paper);border-color:var(--paper);color:var(--navy)}
+.filter-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:rgba(252,252,251,.62)}
+.chart-wrap{padding:0}
 .chart-wrap svg{width:100%;height:auto}
 .chart-wrap svg.chart-desktop{display:block}
 .chart-wrap svg.chart-mobile{display:none}
 .chart-wrap svg text{font-family:var(--mono)}
 .chart-note{
-  padding:0 18px 12px;font-family:var(--mono);font-size:9.5px;
+  padding:12px 18px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:9.5px;
   line-height:1.65;color:var(--slate);
 }
 .table-scroll{overflow-x:auto;border-top:var(--rule)}
@@ -414,6 +419,17 @@ h2{
 .gap-list .n{font-family:var(--mono);font-size:10px;color:var(--slate)}
 .gap-list .t{font-size:17px;line-height:1.45;color:var(--ink)}
 
+.gap-band{background:var(--navy);border-top:0;padding:64px 0}
+.gap-band .section-number,.gap-band h2{color:var(--paper)}
+.gap-band .section-number::after{background:rgba(252,252,251,.6)}
+.gap-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(252,252,251,.6);margin-bottom:10px}
+.gap-band .gap-caption{color:rgba(252,252,251,.82)}
+.gap-band .gap-math{color:rgba(252,252,251,.55)}
+.gap-band .gap-list{border-top-color:rgba(252,252,251,.18)}
+.gap-band .gap-list li{border-bottom-color:rgba(252,252,251,.16)}
+.gap-band .gap-list .n{color:rgba(252,252,251,.5)}
+.gap-band .gap-list .t{color:var(--paper)}
+
 /* Changelog */
 .split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:64px;align-items:start}
 .split-head p{max-width:34ch;margin-top:8px;font-size:15px;color:var(--slate)}
@@ -422,11 +438,13 @@ h2{
   font-size:10px;color:var(--navy);border-bottom:1px solid rgba(16,33,71,.35);
   padding-bottom:2px;
 }
-.feed{list-style:none;border-top:var(--rule)}
+.feed{list-style:none;border-top:var(--rule);position:relative;padding-left:20px}
+.feed::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hair)}
 .feed-item{
   display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;
-  padding:18px 0;border-bottom:var(--rule);
+  padding:18px 0;border-bottom:var(--rule);position:relative;
 }
+.feed-item::before{content:"";position:absolute;left:-23px;top:23px;width:5px;height:5px;background:var(--navy);border-radius:50%}
 .feed-date{font-family:var(--mono);font-size:10px;color:var(--slate);padding-top:2px}
 .feed-main{min-width:0}
 .feed-type{
@@ -481,6 +499,16 @@ h2{
 }
 .unit-box .u span{color:var(--slate)}
 
+.index-card.primary{background:var(--navy)}
+.index-card.primary .index-kicker{color:rgba(252,252,251,.62)}
+.index-card.primary h3{color:var(--paper)}
+.index-card.primary p{color:rgba(252,252,251,.72)}
+.index-card.primary .mini-table th{color:rgba(252,252,251,.6);border-bottom-color:rgba(252,252,251,.18)}
+.index-card.primary .mini-table td{color:var(--paper);border-bottom-color:rgba(252,252,251,.16)}
+.index-card.primary .mini-table tr:first-child td:last-child{color:var(--amber)}
+.index-card.primary .index-link{color:var(--paper)}
+.index-card.primary .index-link span{border-color:rgba(252,252,251,.35)}
+
 /* Steps */
 .steps{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
@@ -488,9 +516,9 @@ h2{
   margin-top:28px;
 }
 .step{background:var(--paper);padding:20px 20px 22px}
-.step-n{font-family:var(--mono);font-size:10px;color:var(--slate)}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--navy);font-family:var(--mono);font-size:10px;color:var(--navy)}
 .step h3{
-  margin-top:16px;font-family:var(--serif);font-size:23px;font-weight:600;
+  margin-top:12px;font-family:var(--serif);font-size:23px;font-weight:600;
   color:var(--navy);letter-spacing:-.015em;
 }
 .step p{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--slate)}
@@ -520,6 +548,14 @@ h2{
   background:var(--wash);padding:8px 10px;border:var(--rule);
 }
 
+.offer.primary{background:var(--navy)}
+.offer.primary .offer-kicker{color:rgba(252,252,251,.62)}
+.offer.primary h3{color:var(--paper)}
+.offer.primary p{color:rgba(252,252,251,.75)}
+.offer.primary .code{background:rgba(252,252,251,.08);border-color:rgba(252,252,251,.2);color:var(--paper)}
+.offer.primary .action{color:var(--paper)}
+.offer.primary .action span{border-color:rgba(252,252,251,.35)}
+
 /* Stats band */
 .stats{background:var(--navy);color:var(--paper);padding:46px 0 42px}
 .stats .wrap{max-width:var(--wrap)}
@@ -530,10 +566,12 @@ h2{
 .stat{background:var(--navy);padding:18px 18px 16px;display:block}
 .stat:hover .stat-value{color:#fff;border-color:rgba(252,252,251,.6)}
 .stat-value{
-  display:block;font-family:var(--mono);font-size:clamp(1.3rem,2.1vw,1.8rem);
+  display:block;white-space:nowrap;font-family:var(--mono);font-size:clamp(1.3rem,2.1vw,1.9rem);
   line-height:1.1;color:var(--paper);border-bottom:1px solid transparent;
   transition:border-color .15s;
 }
+.stat:first-child .stat-value{font-size:clamp(1.8rem,2.8vw,2.4rem);color:var(--amber)}
+.stat:last-child .stat-value{font-size:clamp(1.15rem,1.6vw,1.5rem)}
 .stat-label{
   display:block;margin-top:8px;font-family:var(--mono);font-size:8.5px;
   letter-spacing:.08em;text-transform:uppercase;color:rgba(252,252,251,.62);
@@ -612,6 +650,7 @@ h2{
   :root{--pad:20px}
   .header-inner{height:60px;gap:12px}
   .brand{font-size:14px}
+  .brand-tag{display:none}
   .talk{font-size:12px}
   .mobile-nav summary{font-size:10px;padding:6px 8px}
   .mobile-panel{top:60px}
@@ -646,15 +685,16 @@ h2{
   .record-mobile td.cost{padding-right:10px}
   .record-mobile td.prov{padding-left:8px}
   .section{padding:52px 0}
+  .gap-band{padding:44px 0}
   h2{font-size:clamp(1.8rem,8vw,2.4rem)}
   .lede,.finding{font-size:15.5px}
   .chart-top{padding:10px 12px;gap:6px}
   .filter{font-size:8px;min-height:23px;padding:0 6px}
   .filter-note{margin-left:0;font-size:8px;width:100%}
-  .chart-wrap{padding:4px 4px 0}
+  .chart-wrap{padding:0}
   .chart-wrap svg.chart-desktop{display:none}
   .chart-wrap svg.chart-mobile{display:block}
-  .chart-note{padding:0 12px 10px;font-size:8px}
+  .chart-note{padding:10px 12px;font-size:8px}
   .table-scroll{display:none}
   .data-cards{display:block;border-top:var(--rule)}
   .data-card{border-bottom:var(--rule)}
@@ -679,15 +719,19 @@ h2{
   .card-source{display:block;padding:0 12px 12px;font-family:var(--mono);font-size:8px;color:var(--navy);text-decoration:underline}
   .chart-foot{font-size:8px;padding:10px 12px}
   .gap-number{font-size:clamp(4.6rem,20vw,6.8rem)}
+  .gap-label{font-size:8.5px}
   .gap-caption{font-size:15px}
   .gap-list li{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:15px 0}
   .gap-list .t{font-size:15px}
   .feed-item{grid-template-columns:1fr;gap:4px;padding:15px 0}
+  .feed{padding-left:16px}
+  .feed-item::before{left:-19px;top:20px}
   .feed-date{font-size:9px}
   .feed-title{font-size:15px}
   .feed-main p{font-size:12.5px}
   .steps{grid-template-columns:1fr}
   .step{padding:16px 0}
+  .step-n{width:26px;height:26px}
   .step h3{margin-top:10px}
   .index-card,.offer{padding:18px}
   .stats{padding:34px 0 30px}
@@ -728,6 +772,7 @@ h2{
     <a class="brand" href="/" aria-label="Reckon Research home">
       <img src="/assets/reckon-mark-navy-512.png" alt="" width="18" height="21">
       <span>Reckon Research</span>
+      <span class="brand-tag">Public record</span>
     </a>
     <ul class="nav-links" role="list">
       <li><a href="/index/">Index</a></li>
@@ -756,7 +801,7 @@ h2{
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker"><span class="knum">1.0</span><span>Same model. Same target. 3.5x apart.</span></p>
+        <p class="kicker"><span class="knum">1.0</span><span>Same model. Same target. <b>3.5x</b> apart.</span></p>
         <h1><span>What compute</span><span>produces, measured.</span></h1>
         <p class="sub">Reckon measures cost per served token on every chip, for your workload, and moves the workload to where it produces most.</p>
         <div class="hero-actions">
@@ -819,8 +864,8 @@ h2{
             <span class="filter-note">bf16 llama3-8b, batch limit 32</span>
           </div>
           <div class="chart-wrap">
-            <svg class="chart-desktop" viewBox="0 0 900 440" role="img" aria-labelledby="chart-title-d chart-desc-d"><title id="chart-title-d">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-d">A scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. Five measured bf16 llama3-8b placements appear. AMD Instinct MI300X is the only non-dominated point and sits at $0.49 and 1,349.2 tokens per second.</desc><rect width="900" height="440" fill="#FCFCFB"/><rect x="74" y="28" width="640.8" height="198.8" fill="rgba(16,33,71,0.055)"/><line x1="74" y1="404.0" x2="866" y2="404.0" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="407.5" text-anchor="end" font-size="10" fill="#5A6478">0</text><line x1="74" y1="328.8" x2="866" y2="328.8" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="332.3" text-anchor="end" font-size="10" fill="#5A6478">300</text><line x1="74" y1="253.6" x2="866" y2="253.6" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="257.1" text-anchor="end" font-size="10" fill="#5A6478">600</text><line x1="74" y1="178.4" x2="866" y2="178.4" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="181.9" text-anchor="end" font-size="10" fill="#5A6478">900</text><line x1="74" y1="103.2" x2="866" y2="103.2" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="106.7" text-anchor="end" font-size="10" fill="#5A6478">1,200</text><line x1="74" y1="28.0" x2="866" y2="28.0" stroke="#E2E5EB" stroke-width="1"/><text x="64" y="31.5" text-anchor="end" font-size="10" fill="#5A6478">1,500</text><line x1="74.0" y1="404" x2="74.0" y2="409" stroke="#5A6478" stroke-width="1"/><text x="74.0" y="426" text-anchor="middle" font-size="10" fill="#5A6478">$0</text><line x1="272.0" y1="404" x2="272.0" y2="409" stroke="#5A6478" stroke-width="1"/><text x="272.0" y="426" text-anchor="middle" font-size="10" fill="#5A6478">$0.5</text><line x1="470.0" y1="404" x2="470.0" y2="409" stroke="#5A6478" stroke-width="1"/><text x="470.0" y="426" text-anchor="middle" font-size="10" fill="#5A6478">$1</text><line x1="668.0" y1="404" x2="668.0" y2="409" stroke="#5A6478" stroke-width="1"/><text x="668.0" y="426" text-anchor="middle" font-size="10" fill="#5A6478">$1.5</text><line x1="866.0" y1="404" x2="866.0" y2="409" stroke="#5A6478" stroke-width="1"/><text x="866.0" y="426" text-anchor="middle" font-size="10" fill="#5A6478">$2</text><line x1="74" y1="404" x2="866" y2="404" stroke="#5A6478" stroke-width="1"/><line x1="74" y1="28" x2="74" y2="404" stroke="#5A6478" stroke-width="1"/><line x1="714.8" y1="28" x2="714.8" y2="404" stroke="#5A6478" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><line x1="74" y1="226.8" x2="866" y2="226.8" stroke="#5A6478" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><text x="718.8" y="40" font-size="8.5" fill="#5A6478">median $1.62</text><text x="80" y="220.8" font-size="8.5" fill="#5A6478">median 707 tok/s</text><text x="90" y="106" font-size="9" letter-spacing="0.08em" fill="#102147">BEST VALUE</text><text x="90" y="120" font-size="8.5" fill="#5A6478">below median cost, above median throughput: 2 of 5</text><path d="M 74 65.8 H 268.9 V 28" fill="none" stroke="#B4740B" stroke-width="1.4" stroke-dasharray="4 4"/><text x="82" y="57.8" font-size="8.5" letter-spacing="0.06em" fill="#B4740B">PARETO FRONTIER</text><circle cx="268.9" cy="65.8" r="9" fill="none" stroke="#B4740B" stroke-width="1.4"/><circle cx="268.9" cy="65.8" r="4.5" fill="#B4740B"><title>AMD Instinct MI300X: $0.49 per million served tokens, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="514.9" cy="222.8" r="5" fill="#FCFCFB" stroke="#102147" stroke-width="1.4"><title>NVIDIA H100 PCIe: $1.11 per million served tokens, 722.9 tokens per second, operator-reported</title></circle><circle cx="714.8" cy="309.6" r="5" fill="#102147" stroke="#102147" stroke-width="1.4"><title>NVIDIA A100 80GB: $1.62 per million served tokens, 376.5 tokens per second, device-captured</title></circle><circle cx="752.9" cy="359.7" r="5" fill="#FCFCFB" stroke="#102147" stroke-width="1.4"><title>NVIDIA L40S: $1.71 per million served tokens, 176.6 tokens per second, operator-reported</title></circle><circle cx="763.8" cy="226.8" r="5" fill="#102147" stroke="#102147" stroke-width="1.4"><title>NVIDIA H100 SXM: $1.74 per million served tokens, 706.8 tokens per second, device-captured</title></circle><text x="286.9" y="61.8" font-size="11" font-weight="600" fill="#102147">AMD Instinct MI300X</text><text x="286.9" y="75.8" font-size="9" fill="#5A6478">$0.49 / 1,349.2 tok/s</text><circle cx="84" cy="376" r="4" fill="#102147" stroke="#102147" stroke-width="1.2"/><text x="94" y="379" font-size="8.5" fill="#5A6478">device-captured</text><circle cx="198" cy="376" r="4" fill="#FCFCFB" stroke="#102147" stroke-width="1.2"/><text x="208" y="379" font-size="8.5" fill="#5A6478">operator-reported</text><text x="470.0" y="434" text-anchor="middle" font-size="10" fill="#102147">Cost per million served tokens ($)</text><text x="18" y="216.0" text-anchor="middle" font-size="10" fill="#102147" transform="rotate(-90 18 216.0)">Served throughput (tokens/s)</text></svg>
-            <svg class="chart-mobile" viewBox="0 0 380 360" role="img" aria-labelledby="chart-title-m chart-desc-m"><title id="chart-title-m">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-m">A compact scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. AMD Instinct MI300X is the only non-dominated point at $0.49 and 1,349.2 tokens per second.</desc><rect width="380" height="360" fill="#FCFCFB"/><rect x="48" y="24" width="255.7" height="148.1" fill="rgba(16,33,71,0.055)"/><line x1="48" y1="304.0" x2="364" y2="304.0" stroke="#E2E5EB" stroke-width="1"/><text x="41" y="307.0" text-anchor="end" font-size="8" fill="#5A6478">0</text><line x1="48" y1="164.0" x2="364" y2="164.0" stroke="#E2E5EB" stroke-width="1"/><text x="41" y="167.0" text-anchor="end" font-size="8" fill="#5A6478">750</text><line x1="48" y1="24.0" x2="364" y2="24.0" stroke="#E2E5EB" stroke-width="1"/><text x="41" y="27.0" text-anchor="end" font-size="8" fill="#5A6478">1,500</text><line x1="48.0" y1="304" x2="48.0" y2="308" stroke="#5A6478" stroke-width="1"/><text x="48.0" y="322" text-anchor="middle" font-size="8" fill="#5A6478">$0</text><line x1="206.0" y1="304" x2="206.0" y2="308" stroke="#5A6478" stroke-width="1"/><text x="206.0" y="322" text-anchor="middle" font-size="8" fill="#5A6478">$1</text><line x1="364.0" y1="304" x2="364.0" y2="308" stroke="#5A6478" stroke-width="1"/><text x="364.0" y="322" text-anchor="middle" font-size="8" fill="#5A6478">$2</text><line x1="48" y1="304" x2="364" y2="304" stroke="#5A6478" stroke-width="1"/><line x1="48" y1="24" x2="48" y2="304" stroke="#5A6478" stroke-width="1"/><line x1="303.7" y1="24" x2="303.7" y2="304" stroke="#5A6478" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><line x1="48" y1="172.1" x2="364" y2="172.1" stroke="#5A6478" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><text x="299.7" y="16" text-anchor="end" font-size="7.5" fill="#5A6478">median $1.62</text><text x="53" y="167.1" font-size="7.5" fill="#5A6478">median 707</text><text x="58" y="94" font-size="7.5" letter-spacing="0.06em" fill="#102147">BEST VALUE</text><text x="58" y="106" font-size="7.5" fill="#5A6478">2 of 5</text><path d="M 48 52.2 H 125.8 V 24" fill="none" stroke="#B4740B" stroke-width="1.2" stroke-dasharray="3 4"/><text x="53" y="46.2" font-size="7" letter-spacing="0.05em" fill="#B4740B">PARETO</text><circle cx="125.8" cy="52.2" r="7" fill="none" stroke="#B4740B" stroke-width="1.2"/><circle cx="125.8" cy="52.2" r="3.5" fill="#B4740B"><title>AMD Instinct MI300X: $0.49, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="223.9" cy="169.1" r="4" fill="#FCFCFB" stroke="#102147" stroke-width="1.2"><title>NVIDIA H100 PCIe: $1.11, 722.9 tokens per second, operator-reported</title></circle><circle cx="303.7" cy="233.7" r="4" fill="#102147" stroke="#102147" stroke-width="1.2"><title>NVIDIA A100 80GB: $1.62, 376.5 tokens per second, device-captured</title></circle><circle cx="318.9" cy="271.0" r="4" fill="#FCFCFB" stroke="#102147" stroke-width="1.2"><title>NVIDIA L40S: $1.71, 176.6 tokens per second, operator-reported</title></circle><circle cx="323.2" cy="172.1" r="4" fill="#102147" stroke="#102147" stroke-width="1.2"><title>NVIDIA H100 SXM: $1.74, 706.8 tokens per second, device-captured</title></circle><text x="137.8" y="50.2" font-size="9" font-weight="600" fill="#102147">MI300X</text><text x="137.8" y="61.2" font-size="7.5" fill="#5A6478">$0.49</text><text x="206.0" y="338" text-anchor="middle" font-size="8" fill="#102147">Cost per million served tokens ($)</text><text x="12" y="164.0" text-anchor="middle" font-size="8" fill="#102147" transform="rotate(-90 12 164.0)">Served throughput (tok/s)</text></svg>
+            <svg class="chart-desktop" viewBox="0 0 900 440" role="img" aria-labelledby="chart-title-d chart-desc-d"><title id="chart-title-d">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-d">A scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. Five measured bf16 llama3-8b placements appear. AMD Instinct MI300X is the only non-dominated point and sits at $0.49 and 1,349.2 tokens per second.</desc><rect width="900" height="440" fill="#102147"/><rect x="74" y="28" width="640.8" height="198.8" fill="rgba(252,252,251,0.06)"/><line x1="74" y1="404.0" x2="866" y2="404.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="407.5" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">0</text><line x1="74" y1="328.8" x2="866" y2="328.8" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="332.3" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">300</text><line x1="74" y1="253.6" x2="866" y2="253.6" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="257.1" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">600</text><line x1="74" y1="178.4" x2="866" y2="178.4" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="181.9" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">900</text><line x1="74" y1="103.2" x2="866" y2="103.2" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="106.7" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">1,200</text><line x1="74" y1="28.0" x2="866" y2="28.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="31.5" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">1,500</text><line x1="74.0" y1="404" x2="74.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="74.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$0</text><line x1="272.0" y1="404" x2="272.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="272.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$0.5</text><line x1="470.0" y1="404" x2="470.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="470.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$1</text><line x1="668.0" y1="404" x2="668.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="668.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$1.5</text><line x1="866.0" y1="404" x2="866.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="866.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$2</text><line x1="74" y1="404" x2="866" y2="404" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="74" y1="28" x2="74" y2="404" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="714.8" y1="28" x2="714.8" y2="404" stroke="rgba(252,252,251,0.28)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><line x1="74" y1="226.8" x2="866" y2="226.8" stroke="rgba(252,252,251,0.28)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><text x="718.8" y="40" font-size="8.5" fill="rgba(252,252,251,0.62)">median $1.62</text><text x="80" y="220.8" font-size="8.5" fill="rgba(252,252,251,0.62)">median 707 tok/s</text><text x="90" y="106" font-size="9" letter-spacing="0.08em" fill="rgba(252,252,251,0.82)">BEST VALUE</text><text x="90" y="120" font-size="8.5" fill="rgba(252,252,251,0.62)">below median cost, above median throughput: 2 of 5</text><path d="M 74 65.8 H 268.9 V 28" fill="none" stroke="#B4740B" stroke-width="1.4" stroke-dasharray="4 4"/><text x="82" y="57.8" font-size="8.5" letter-spacing="0.06em" fill="#B4740B">PARETO FRONTIER</text><circle cx="268.9" cy="65.8" r="10" fill="none" stroke="#B4740B" stroke-width="1.4"/><circle cx="268.9" cy="65.8" r="5" fill="#B4740B"><title>AMD Instinct MI300X: $0.49 per million served tokens, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="514.9" cy="222.8" r="5" fill="#102147" stroke="rgba(252,252,251,0.82)" stroke-width="1.4"><title>NVIDIA H100 PCIe: $1.11 per million served tokens, 722.9 tokens per second, operator-reported</title></circle><circle cx="714.8" cy="309.6" r="5" fill="rgba(252,252,251,0.82)" stroke="rgba(252,252,251,0.82)" stroke-width="1.4"><title>NVIDIA A100 80GB: $1.62 per million served tokens, 376.5 tokens per second, device-captured</title></circle><circle cx="752.9" cy="359.7" r="5" fill="#102147" stroke="rgba(252,252,251,0.82)" stroke-width="1.4"><title>NVIDIA L40S: $1.71 per million served tokens, 176.6 tokens per second, operator-reported</title></circle><circle cx="763.8" cy="226.8" r="5" fill="rgba(252,252,251,0.82)" stroke="rgba(252,252,251,0.82)" stroke-width="1.4"><title>NVIDIA H100 SXM: $1.74 per million served tokens, 706.8 tokens per second, device-captured</title></circle><text x="286.9" y="61.8" font-size="11" font-weight="600" fill="rgba(252,252,251,0.82)">AMD Instinct MI300X</text><text x="286.9" y="75.8" font-size="9" fill="rgba(252,252,251,0.62)">$0.49 / 1,349.2 tok/s</text><circle cx="84" cy="376" r="5" fill="rgba(252,252,251,0.82)" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"/><text x="94" y="379" font-size="8.5" fill="rgba(252,252,251,0.62)">device-captured</text><circle cx="198" cy="376" r="5" fill="#102147" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"/><text x="208" y="379" font-size="8.5" fill="rgba(252,252,251,0.62)">operator-reported</text><text x="470.0" y="434" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.82)">Cost per million served tokens ($)</text><text x="18" y="216.0" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.82)" transform="rotate(-90 18 216.0)">Served throughput (tokens/s)</text></svg>
+            <svg class="chart-mobile" viewBox="0 0 380 360" role="img" aria-labelledby="chart-title-m chart-desc-m"><title id="chart-title-m">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-m">A compact scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. AMD Instinct MI300X is the only non-dominated point at $0.49 and 1,349.2 tokens per second.</desc><rect width="380" height="360" fill="#102147"/><rect x="48" y="24" width="255.7" height="148.1" fill="rgba(252,252,251,0.06)"/><line x1="48" y1="304.0" x2="364" y2="304.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="307.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">0</text><line x1="48" y1="164.0" x2="364" y2="164.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="167.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">750</text><line x1="48" y1="24.0" x2="364" y2="24.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="27.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">1,500</text><line x1="48.0" y1="304" x2="48.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="48.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$0</text><line x1="206.0" y1="304" x2="206.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="206.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$1</text><line x1="364.0" y1="304" x2="364.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="364.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$2</text><line x1="48" y1="304" x2="364" y2="304" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="48" y1="24" x2="48" y2="304" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="303.7" y1="24" x2="303.7" y2="304" stroke="rgba(252,252,251,0.28)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><line x1="48" y1="172.1" x2="364" y2="172.1" stroke="rgba(252,252,251,0.28)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><text x="299.7" y="16" text-anchor="end" font-size="7.5" fill="rgba(252,252,251,0.62)">median $1.62</text><text x="53" y="167.1" font-size="7.5" fill="rgba(252,252,251,0.62)">median 707</text><text x="58" y="94" font-size="7.5" letter-spacing="0.06em" fill="rgba(252,252,251,0.82)">BEST VALUE</text><text x="58" y="106" font-size="7.5" fill="rgba(252,252,251,0.62)">2 of 5</text><path d="M 48 52.2 H 125.8 V 24" fill="none" stroke="#B4740B" stroke-width="1.2" stroke-dasharray="3 4"/><text x="53" y="46.2" font-size="7" letter-spacing="0.05em" fill="#B4740B">PARETO</text><circle cx="125.8" cy="52.2" r="8" fill="none" stroke="#B4740B" stroke-width="1.2"/><circle cx="125.8" cy="52.2" r="4" fill="#B4740B"><title>AMD Instinct MI300X: $0.49, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="223.9" cy="169.1" r="4" fill="#102147" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"><title>NVIDIA H100 PCIe: $1.11, 722.9 tokens per second, operator-reported</title></circle><circle cx="303.7" cy="233.7" r="4" fill="rgba(252,252,251,0.82)" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"><title>NVIDIA A100 80GB: $1.62, 376.5 tokens per second, device-captured</title></circle><circle cx="318.9" cy="271.0" r="4" fill="#102147" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"><title>NVIDIA L40S: $1.71, 176.6 tokens per second, operator-reported</title></circle><circle cx="323.2" cy="172.1" r="4" fill="rgba(252,252,251,0.82)" stroke="rgba(252,252,251,0.82)" stroke-width="1.2"><title>NVIDIA H100 SXM: $1.74, 706.8 tokens per second, device-captured</title></circle><text x="137.8" y="50.2" font-size="9" font-weight="600" fill="rgba(252,252,251,0.82)">MI300X</text><text x="137.8" y="61.2" font-size="7.5" fill="rgba(252,252,251,0.62)">$0.49</text><text x="206.0" y="338" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.82)">Cost per million served tokens ($)</text><text x="12" y="164.0" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.82)" transform="rotate(-90 12 164.0)">Served throughput (tok/s)</text></svg>
           </div>
           <p class="chart-note">The shaded quadrant is below median cost ($1.6183) and above median throughput (706.8 tok/s). It contains 2 of 5 measured placements. The frontier has 1 non-dominated point at this target. Filled points are device-captured; open points are operator-reported.</p>
           <div class="table-scroll">
@@ -855,13 +900,14 @@ h2{
     </div>
   </section>
 
-  <section class="section" aria-labelledby="gap-heading">
+  <section class="section gap-band" aria-labelledby="gap-heading">
     <div class="wrap section-grid">
       <div class="section-number" aria-hidden="true">3.0</div>
       <div class="section-body">
         <h2 id="gap-heading">The gap is in the unit.</h2>
         <div class="gap-grid">
           <div>
+            <div class="gap-label">Measured spread / p95</div>
             <div class="gap-number">3.5<span>x</span></div>
             <p class="gap-caption">Between the cheapest and the most expensive measured placement of llama3-8b at the voice-agent target.</p>
             <p class="gap-math">1.7420 / 0.4922 = 3.5395, shown as 3.5x.<br>Cost per million served tokens, p95.</p>
@@ -900,7 +946,7 @@ h2{
       <div class="section-body">
         <h2 id="indexes-heading">Three ways into the record.</h2>
         <div class="index-grid">
-          <article class="index-card">
+          <article class="index-card primary">
             <div class="index-kicker">Index 01</div>
             <h3>Placement index</h3>
             <table class="mini-table">
@@ -981,7 +1027,7 @@ h2{
       <div class="section-body">
         <h2 id="work-heading">Work with us.</h2>
         <div class="offers">
-          <article class="offer">
+          <article class="offer primary">
             <div class="offer-kicker">Open source / Apache-2.0</div>
             <h3>berth</h3>
             <p>An estimator for the cost and latency of a workload on a given accelerator. Run it before you rent the hardware.</p>
