@@ -3,38 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reckon Research | Adaptive placement infrastructure for AI inference</title>
-<meta name="description" content="The served token: one output token delivered inside its SLO and above its quality floor. We define the unit, publish the instrument, and build the API and agents that act on it.">
+<title>Reckon Research | What compute produces, measured</title>
+<meta name="description" content="Reckon measures cost per served token on every chip, for your workload, and moves the workload to where it produces most.">
 <link rel="canonical" href="https://reckonresearch.com/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#EFF6FF">
 
-<meta property="og:title" content="Adaptive placement infrastructure for AI inference">
-<meta property="og:description" content="AI is the first trillion-dollar infrastructure that cannot yet state, in a standard unit, what its output costs.">
-<meta property="og:url" content="https://reckonresearch.com/">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://reckonresearch.com/assets/og-image.jpg">
-<meta property="og:image:width" content="1456">
-<meta property="og:image:height" content="840">
-<meta property="og:image:alt" content="Reckon Research. Adaptive placement infrastructure for AI inference.">
 <meta property="og:site_name" content="Reckon Research">
+<meta property="og:url" content="https://reckonresearch.com/">
+<meta property="og:title" content="What compute produces, measured">
+<meta property="og:description" content="Cost per served token on every chip, for the workload. 5 measured voice-agent placements, one rule.">
+<meta property="og:image" content="https://reckonresearch.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reckon Research. What compute produces, measured. Same model. Same target. 3.5x apart.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What compute produces, measured">
+<meta name="twitter:description" content="Cost per served token on every chip, for the workload. 5 measured voice-agent placements, one rule.">
 <meta name="twitter:image" content="https://reckonresearch.com/assets/og-image.jpg">
-<meta name="twitter:title" content="Adaptive placement infrastructure for AI inference">
-<meta name="twitter:description" content="To measure what compute produces, and move every workload to where it produces most.">
+<meta name="twitter:image:alt" content="Reckon Research. What compute produces, measured. Same model. Same target. 3.5x apart.">
 
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://reckonresearch.com/#organization",
+      "name": "Reckon Research",
+      "url": "https://reckonresearch.com/",
+      "logo": "https://reckonresearch.com/assets/reckon-mark-navy-512.png",
+      "email": "hello@reckonresearch.com",
+      "sameAs": [
+        "https://github.com/reckonresearch",
+        "https://reckonresearch.substack.com/"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://reckonresearch.com/#berth",
+      "name": "berth",
+      "description": "An open-source estimator for the cost and latency of an inference workload on a given accelerator.",
+      "codeRepository": "https://github.com/reckonresearch/reckon",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "programmingLanguage": "Python",
+      "author": {
+        "@id": "https://reckonresearch.com/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://reckonresearch.com/#placement-record",
+      "name": "Reckon measured placement record, llama3-8b voice agent",
+      "description": "Five measured bf16 llama3-8b placements, ranked by p95 cost per million served tokens at a 300 ms first-token target and a 50 ms per-token target.",
+      "url": "https://reckonresearch.com/#placement-record",
+      "creator": {
+        "@id": "https://reckonresearch.com/#organization"
+      },
+      "dateModified": "2026-11-08",
+      "temporalCoverage": "2026-11-08",
+      "isAccessibleForFree": true,
+      "measurementTechnique": "Hardware traces from the P0 sweep",
+      "variableMeasured": [
+        "cost per million served tokens",
+        "served throughput",
+        "p95 time to first token",
+        "p95 time per output token"
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "contentUrl": "https://github.com/reckonresearch/reckon/tree/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured",
+        "encodingFormat": "application/x-ndjson"
+      }
+    }
+  ]
+}
+</script>
 <style>
-/* ---------------------------------------------------------------------------
-   Reckon Research
 
-   Type: Inter for prose, a monospace for every quantity. The mono is not
-   decoration. This is a measurement company, and a number set in the same face
-   as the sentence around it reads as prose. Set in mono it reads as a reading
-   off an instrument, which is what it is.
-
-   Colour: the navy is the mark. One accent, a signal amber, used only where
-   something has actually been measured. It appears four times on the page and
-   never as decoration.
-   --------------------------------------------------------------------------- */
 :root{
   --ink:#0B0F1A;
   --navy:#102147;
@@ -42,439 +94,1177 @@
   --hair:#E2E5EB;
   --paper:#FCFCFB;
   --amber:#B4740B;
-
+  --amber-ink:#8A5606;
+  --amber-light:#F5C26B;
+  --amber-soft:#FFFAEB;
+  --wash:#F4F5F8;
+  --blue:#1D4ED8;
+  --blue-strong:#1E40AF;
+  --blue-light:#93C5FD;
+  --blue-line:#60A5FA;
+  --blue-soft:#EFF6FF;
+  --green:#067647;
+  --green-light:#6EE7B7;
+  --green-point:#34D399;
+  --green-soft:#ECFDF3;
+  --hero-wash:#EFF6FF;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:"SF Mono",SFMono-Regular,ui-monospace,"JetBrains Mono","Roboto Mono",Menlo,monospace;
-
-  --gut:clamp(1.5rem,5vw,6rem);
+  --mono:"JetBrains Mono","SF Mono",SFMono-Regular,ui-monospace,Menlo,monospace;
+  --wrap:1240px;
+  --pad:32px;
   --rule:1px solid var(--hair);
 }
+@font-face{
+  font-family:"Source Serif 4";
+  src:url("/assets/fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  src:url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight:400 800;
+  font-style:normal;
+  font-display:swap;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  font-family:var(--sans);
   background:var(--paper);
   color:var(--ink);
-  font-size:17px;
+  font-family:var(--sans);
+  font-size:16px;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
   font-feature-settings:"ss01","cv05";
+  overflow-x:hidden;
 }
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
-a{color:inherit}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:100;
+  background:var(--navy);color:#fff;padding:10px 14px;border-radius:2px;
+  font-family:var(--mono);font-size:12px;
+}
+.skip-link:focus{top:12px}
+::selection{background:rgba(180,116,11,.18)}
 
-/* --- nav ---------------------------------------------------------------- */
-.nav{
+/* Header */
+.site-header{
   position:sticky;top:0;z-index:50;
-  background:rgba(252,252,251,.88);
-  backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:var(--rule);
+  background:rgba(239,246,255,.96);
+  border-bottom:1px solid #E4ECF7;
 }
-.nav .wrap{display:flex;align-items:center;gap:2rem;height:64px}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex:none}
-.brand img{display:block;height:28px;width:auto}
-.brand span{font-weight:600;letter-spacing:-.015em;font-size:1.02rem}
-.nav ul{list-style:none;display:flex;gap:1.75rem;margin-left:auto;align-items:center}
-.nav a.link{
-  text-decoration:none;font-size:.9rem;color:var(--slate);
-  padding:.25rem 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+.site-header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)}
+.header-inner{display:flex;align-items:center;gap:24px;height:68px}
+.brand{
+  display:flex;align-items:center;gap:10px;flex:none;
+  color:var(--navy);font-size:15px;font-weight:600;letter-spacing:-.01em;
 }
-.nav a.link:hover,.nav a.link:focus-visible{color:var(--ink);border-color:var(--ink)}
-.navtoggle{display:none;margin-left:auto;background:none;border:var(--rule);border-radius:4px;
-  padding:.4rem .6rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--slate)}
+.brand img{width:18px;height:21px}
+.brand-tag{margin-left:2px;padding-left:10px;border-left:1px solid #D1E0FF;font-family:var(--mono);font-size:8px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.brand-tag::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px}
+.nav-links{
+  display:flex;align-items:center;gap:22px;
+  margin-left:auto;list-style:none;
+}
+.nav-links a{
+  font-size:14px;color:var(--slate);padding:4px 0;
+  border-bottom:1px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--blue);border-color:var(--blue)}
+.talk{
+  flex:none;margin-left:18px;font-size:14px;font-weight:500;color:var(--navy);
+  border-bottom:1px solid rgba(29,78,216,.35);padding-bottom:2px;
+  transition:color .15s,border-color .15s;
+}
+.talk:hover,.talk:focus-visible{color:var(--blue);border-color:var(--blue)}
+.mobile-nav{display:none;margin-left:auto;position:relative}
+.mobile-nav summary{
+  list-style:none;cursor:pointer;color:var(--blue);
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;
+  border:1px solid #D1E0FF;border-radius:2px;padding:7px 9px;background:#fff;
+}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary::after{content:" \25BE"}
+.mobile-nav[open] summary::after{content:" \25B4"}
+.mobile-panel{
+  position:fixed;left:0;right:0;top:68px;z-index:49;
+  background:var(--paper);border-bottom:var(--rule);
+  padding:10px var(--pad) 18px;
+}
+.mobile-panel a{
+  display:block;padding:12px 0;border-top:var(--rule);
+  font-size:15px;color:var(--navy);
+}
+.mobile-panel a:hover,.mobile-panel a:focus-visible{color:var(--blue)}
+.mobile-panel a:first-child{border-top:0}
 
-/* --- the measure: the page's one signature device ------------------------
-   Two prices for the same model, drawn to scale. The gap is the product.
-   It is the only graphic on the page and it is made of the finding itself. */
-.hero{padding:clamp(3rem,6.5vw,5.5rem) 0 clamp(3rem,6vw,5rem)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  gap:clamp(2rem,6vw,5rem);align-items:center}
-.proof{
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.01em;
-  color:var(--amber);margin-bottom:1.4rem;
+/* Hero */
+.hero{padding:42px 0 28px;background:var(--hero-wash);border-bottom:1px solid #E4ECF7}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr);
+  gap:64px;align-items:start;
 }
+.kicker{
+  display:flex;gap:12px;align-items:baseline;
+  font-family:var(--mono);font-size:12.5px;line-height:1.2;
+  color:var(--navy);margin-bottom:22px;
+}
+.kicker .knum{color:var(--blue);flex:none}
+.kicker b{font-size:1.9em;line-height:1;letter-spacing:-.04em;color:var(--amber-ink);font-weight:600;vertical-align:-.04em}
 h1{
-  font-size:clamp(2.15rem,4.3vw,3.4rem);
-  line-height:1.06;letter-spacing:-.03em;font-weight:600;
-  text-wrap:balance;
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.4rem,4.6vw,4.3rem);
+  line-height:.96;letter-spacing:-.035em;color:var(--navy);
+  max-width:20ch;
 }
+h1 span{display:block}
 .sub{
-  margin-top:1.3rem;font-size:clamp(1.08rem,1.75vw,1.32rem);
-  line-height:1.42;color:var(--slate);max-width:36ch;letter-spacing:-.012em;
+  margin-top:24px;max-width:46ch;
+  font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.52;color:var(--slate);
 }
-.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem;align-items:center}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:stretch}
 .btn{
-  display:inline-flex;align-items:center;gap:.4rem;
-  background:var(--navy);color:#fff;text-decoration:none;
-  padding:.72rem 1.15rem;border-radius:3px;font-size:.94rem;font-weight:500;
-  transition:background .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 18px;border-radius:2px;
+  background:var(--blue);color:#fff;font-size:14px;font-weight:500;
+  border:1px solid var(--blue);transition:background .15s;
 }
-.btn:hover,.btn:focus-visible{background:#1a3468}
-.install{
-  font-family:var(--mono);font-size:.88rem;color:var(--slate);
-  border:var(--rule);border-radius:3px;padding:.72rem 1.05rem;background:#fff;
+.btn:hover,.btn:focus-visible{background:var(--blue-strong);border-color:var(--blue-strong)}
+.btn .arrow{font-family:var(--mono);font-size:13px}
+.code-chip{
+  display:flex;align-items:center;gap:6px;min-height:46px;
+  padding:0 6px 0 14px;background:#fff;border:1px solid #D1E0FF;border-radius:2px;
+  font-family:var(--mono);font-size:12.5px;color:var(--navy);
+}
+.code-chip code{white-space:nowrap;overflow-x:auto;max-width:250px;scrollbar-width:none}
+.code-chip code::-webkit-scrollbar{display:none}
+.copy{
+  flex:none;border:0;background:var(--blue-soft);color:var(--blue);
+  font-family:var(--mono);font-size:10px;letter-spacing:.03em;
+  padding:7px 9px;border-radius:2px;cursor:pointer;
+}
+.copy:hover,.copy:focus-visible{background:var(--blue);color:#fff}
+.hero-note{
+  margin-top:14px;font-family:var(--mono);font-size:10px;color:var(--slate);
+  line-height:1.6;
 }
 
-.measure{border:var(--rule);border-radius:4px;background:#fff;padding:1.6rem 1.75rem}
-.measure-head{
-  font-family:var(--mono);font-size:.75rem;letter-spacing:0;
-  color:var(--slate);margin-bottom:1.5rem;line-height:1.5;
+/* Record table */
+.record{
+  background:var(--navy);border:1px solid rgba(252,252,251,.2);border-top:3px solid var(--blue);
+  border-radius:2px;padding:20px 20px 0;color:var(--paper);
+  box-shadow:0 0 0 1px rgba(16,33,71,.04);
 }
-.bars{display:grid;gap:.85rem}
-.bar{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;align-items:center;gap:.85rem}
-.bar-name{font-size:.88rem;color:var(--slate)}
-.bar-track{height:22px;position:relative;background:#F4F5F8;border-radius:2px}
-.bar-fill{height:100%;background:var(--navy);opacity:.9;border-radius:2px;min-width:3px}
-.bar.hi .bar-fill{background:var(--amber);opacity:.9}
-.bar-val{font-family:var(--mono);font-size:.92rem;color:var(--ink);white-space:nowrap}
-.bar.hi .bar-val{color:var(--amber)}
-.measure-note{margin-top:1.1rem;font-size:.87rem;color:var(--slate);max-width:56ch}
+.record-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  margin:-20px -20px 0;padding:20px 20px 12px;
+  background:var(--blue);border-bottom:1px solid rgba(255,255,255,.2);
+}
+.record-kicker{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:#fff;
+}
+.record-title{
+  margin-top:5px;font-family:var(--serif);font-size:22px;font-weight:600;
+  line-height:1.1;letter-spacing:-.015em;color:#fff;
+}
+.record-meta{
+  flex:none;font-family:var(--mono);font-size:9px;line-height:1.65;
+  color:#fff;text-align:right;
+}
+.record table{width:100%;border-collapse:collapse;table-layout:fixed}
+.record-mobile{display:none}
+.record col.c1{width:36%}
+.record col.c2{width:13%}
+.record col.c3{width:20%}
+.record col.c4{width:31%}
+.record th{
+  padding:9px 0 6px;border-bottom:1px solid rgba(252,252,251,.18);
+  font-family:var(--mono);font-size:8.5px;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;color:rgba(252,252,251,.62);
+  text-align:left;
+}
+.record th:nth-child(3){text-align:right;padding-right:10px}
+.record td{
+  padding:8px 0;border-bottom:1px solid rgba(252,252,251,.14);
+  font-size:12px;vertical-align:middle;
+}
+.record td.chip{font-weight:500;color:var(--paper);line-height:1.2}
+.record td.stack{font-family:var(--mono);font-size:9.5px;color:rgba(252,252,251,.6)}
+.record td.cost{
+  position:relative;font-family:var(--mono);font-size:13px;font-weight:600;
+  color:var(--paper);text-align:right;padding-right:10px;
+}
+.record td.cost::after{content:"";position:absolute;right:10px;bottom:2px;height:2px;width:var(--bar);background:var(--blue-light);opacity:.7}
+.record td.prov{font-family:var(--mono);font-size:8.5px;line-height:1.25;color:rgba(252,252,251,.62);padding-left:8px}
+.record td.prov.prov-device{color:var(--green-light)}
+.record td.prov.prov-operator{color:var(--blue-light)}
+.record td.prov a{border-bottom:1px solid transparent}
+.record td.prov a:hover{border-color:currentColor}
+.record td.prov a::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}
+.record td.prov.prov-operator a::before{width:5px;height:5px;background:transparent;border:1px solid currentColor}
+.record tr.your-row td{
+  background:rgba(29,78,216,.22);border-bottom:0;padding:11px 10px;
+  box-shadow:inset 2px 0 0 var(--blue-light);
+}
+.your-row .your-label{font-weight:600;color:var(--paper);font-size:12px}
+.your-tag{display:inline-block;margin-left:7px;font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber-light);border:1px solid rgba(245,194,107,.45);padding:1px 4px;vertical-align:1px}
+.your-row .your-action{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;font-family:var(--mono);font-size:10px;color:var(--paper);
+}
+.your-row .your-action a{color:var(--blue-light)}
+.your-row .your-action span:last-child{white-space:nowrap;border-bottom:1px solid rgba(147,197,253,.45)}
+.record-foot{
+  padding:9px 0 11px;font-family:var(--mono);font-size:8.5px;
+  line-height:1.65;color:rgba(252,252,251,.58);
+}
 
-/* --- sections ----------------------------------------------------------- */
-section.blk{border-top:var(--rule);padding:clamp(3rem,6.5vw,5.5rem) 0}
-.grid{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:clamp(1rem,4vw,3.5rem)}
-.num{
-  font-family:var(--mono);font-size:.82rem;color:var(--navy);
-  letter-spacing:.02em;padding-top:.4rem;font-weight:500;
+/* Sections */
+.section{padding:40px 0;border-top:var(--rule)}
+.section-grid{display:grid;grid-template-columns:52px minmax(0,1fr);gap:32px}
+.section-number{
+  padding-top:7px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.08em;color:var(--blue);
 }
-.body{max-width:60ch}
+.section-number::after{content:"";display:block;width:22px;height:1px;background:var(--blue);margin-top:7px}
+.section-body{min-width:0}
 h2{
-  font-size:clamp(1.55rem,2.9vw,2.15rem);line-height:1.14;
-  letter-spacing:-.025em;font-weight:600;margin-bottom:1.35rem;text-wrap:balance;
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.1rem,3.3vw,3.1rem);line-height:1.02;
+  letter-spacing:-.025em;color:var(--navy);margin-bottom:16px;
 }
-.lede{font-size:clamp(1.15rem,2.1vw,1.42rem);line-height:1.42;letter-spacing:-.014em;margin-bottom:1.35rem}
-.body p{margin-bottom:1.05rem;color:var(--slate)}
-.body p.ink{color:var(--ink)}
-.body strong{color:var(--ink);font-weight:600}
-.pull{
-  border-left:2px solid var(--navy);padding-left:1.15rem;margin:1.6rem 0;
-  font-size:1.06rem;color:var(--ink);
+.lede{max-width:72ch;font-size:17.5px;line-height:1.55;color:var(--ink)}
+.muted{color:var(--slate)}
+.small-mono{font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--slate)}
+
+/* Chart */
+.finding{
+  max-width:74ch;margin-top:4px;font-size:17px;line-height:1.55;color:var(--ink);
 }
-.links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.7rem}
-.links a{
-  text-decoration:none;font-size:.93rem;color:var(--navy);font-weight:500;
-  border-bottom:1px solid rgba(16,33,71,.25);padding-bottom:1px;transition:border-color .15s;
+.chart-card{margin-top:28px;background:#fff;border:var(--rule);border-top:3px solid var(--blue);border-radius:2px;overflow:hidden}
+.chart-top{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:13px 18px;background:var(--navy);border-bottom:1px solid rgba(252,252,251,.18);
 }
-.links a:hover,.links a:focus-visible{border-color:var(--navy)}
-
-/* --- the unit, set as a definition -------------------------------------- */
-.defn{border:var(--rule);border-radius:4px;background:#fff;padding:1.6rem 1.75rem;margin-bottom:1.6rem}
-.defn .term{font-size:1.28rem;font-weight:600;letter-spacing:-.02em}
-.defn .abbr{font-family:var(--mono);font-size:.9rem;color:var(--amber);margin-left:.6rem}
-.defn .gloss{margin-top:.6rem;color:var(--ink);font-size:1.02rem;line-height:1.5}
-.defn .unit{
-  margin-top:1rem;padding-top:.9rem;border-top:var(--rule);
-  font-family:var(--mono);font-size:.85rem;color:var(--slate);
+.filter{
+  display:inline-flex;align-items:center;min-height:26px;padding:0 9px;
+  border:1px solid rgba(147,197,253,.35);border-radius:2px;background:transparent;
+  font-family:var(--mono);font-size:9.5px;color:rgba(219,234,254,.88);
 }
-
-.drops{list-style:none;margin:1.4rem 0;border-top:var(--rule)}
-.drops li{
-  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr);
-  gap:1rem;padding:.72rem 0;border-bottom:var(--rule);font-size:.95rem;align-items:baseline;
+.filter.selected{background:var(--paper);border-color:var(--paper);color:var(--navy)}
+.filter-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:rgba(219,234,254,.7)}
+.chart-wrap{padding:0}
+.chart-wrap svg{width:100%;height:auto}
+.chart-wrap svg.chart-desktop{display:block}
+.chart-wrap svg.chart-mobile{display:none}
+.chart-wrap svg text{font-family:var(--mono)}
+.chart-note{
+  padding:12px 18px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:9.5px;
+  line-height:1.65;color:var(--slate);
 }
-.drops .m{font-family:var(--mono);font-size:.86rem;color:var(--ink)}
-.drops .d{color:var(--slate)}
-
-/* --- three tools -------------------------------------------------------- */
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);
-  border:var(--rule);border-radius:4px;overflow:hidden;margin-top:.4rem}
-.tool{background:#fff;padding:1.5rem;display:flex;flex-direction:column}
-.tool h3{font-family:var(--mono);font-size:1rem;font-weight:600;margin-bottom:.55rem;letter-spacing:-.01em}
-.tool p{font-size:.93rem;color:var(--slate);margin:0}
-pre{
-  font-family:var(--mono);font-size:.88rem;background:var(--ink);color:#E8EAF0;
-  padding:.95rem 1.15rem;border-radius:3px;margin-top:1.4rem;overflow-x:auto;
+.table-scroll{overflow-x:auto;border-top:var(--rule)}
+.data-table{width:100%;border-collapse:collapse;min-width:820px}
+.data-table caption{
+  caption-side:top;text-align:left;padding:12px 18px 8px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--slate);
 }
-pre .p{color:#8FA0C4}
+.data-table th{
+  padding:7px 8px;border-bottom:var(--rule);text-align:left;
+  font-family:var(--mono);font-size:8.5px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--slate);
+  white-space:nowrap;
+}
+.data-table td{
+  padding:9px 8px;border-bottom:var(--rule);
+  font-size:11.5px;color:var(--ink);
+}
+.data-table th:first-child,.data-table td:first-child{padding-left:18px}
+.data-table th:last-child,.data-table td:last-child{padding-right:18px}
+.data-table .rank{font-family:var(--mono);font-size:10px;color:var(--blue)}
+.data-table .chip{font-weight:500;color:var(--navy);white-space:nowrap}
+.data-table .chip a:hover{border-bottom:1px solid var(--blue)}
+.data-table .num{font-family:var(--mono);font-size:11px;text-align:right;white-space:nowrap}
+.data-table th:nth-child(4),.data-table th:nth-child(5),.data-table th:nth-child(6),.data-table th:nth-child(7){text-align:right}
+.data-table .prov-cell{font-family:var(--mono);font-size:9px;color:var(--slate)}
+.data-table .prov-cell.prov-device{color:var(--green)}
+.data-table .prov-cell.prov-operator{color:var(--blue)}
+.data-table .prov-cell a:hover{border-bottom:1px solid currentColor}
+.data-table .prov-cell a::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}
+.data-table .prov-cell.prov-operator a::before{width:5px;height:5px;background:transparent;border:1px solid currentColor}
+.chart-foot{
+  display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+  padding:12px 18px;border-top:var(--rule);
+  font-family:var(--mono);font-size:9px;line-height:1.65;color:var(--slate);
+}
+.chart-foot a{border-bottom:1px solid var(--hair)}
+.chart-foot a:hover{border-color:var(--slate)}
+.data-cards{display:none}
 
-/* --- working with us ---------------------------------------------------- */
-.ways{list-style:none;margin-top:.4rem}
-.ways li{padding:1.15rem 0;border-bottom:var(--rule)}
-.ways li:first-child{border-top:var(--rule)}
-.ways b{display:block;font-weight:600;margin-bottom:.25rem}
-.ways span{color:var(--slate);font-size:.96rem}
+/* Gap */
+.gap-grid{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:64px;align-items:start;margin-top:24px;
+}
+.gap-number{
+  padding-left:6px;
+  font-family:var(--mono);font-size:clamp(5.2rem,10vw,8.6rem);
+  line-height:.86;letter-spacing:-.09em;color:var(--amber);
+}
+.gap-number span{font-size:.42em;letter-spacing:-.02em;margin-left:2px}
+.gap-scale{display:grid;grid-template-columns:auto minmax(70px,1fr) auto;gap:14px;align-items:center;max-width:460px;margin-top:24px}
+.gap-end{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:12px;line-height:1.2;color:var(--paper)}
+.gap-end small{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(252,252,251,.55)}
+.gap-end.right{text-align:right}
+.gap-track{position:relative;height:3px;background:var(--blue-line)}
+.gap-track::before,.gap-track::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.gap-track::before{left:0}
+.gap-track::after{right:0}
+.gap-caption{
+  max-width:34ch;margin-top:20px;font-size:16px;line-height:1.5;color:var(--ink);
+}
+.gap-math{
+  margin-top:12px;font-family:var(--mono);font-size:10px;line-height:1.65;
+  color:var(--slate);
+}
+.gap-list{list-style:none;border-top:var(--rule)}
+.gap-list li{
+  display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;
+  padding:18px 0;border-bottom:var(--rule);align-items:baseline;
+}
+.gap-list .n{font-family:var(--mono);font-size:10px;color:var(--slate)}
+.gap-list .t{font-size:17px;line-height:1.45;color:var(--ink)}
 
-/* --- what we sell ------------------------------------------------------- */
-.offers{list-style:none;margin:1.6rem 0}
-.offers li{padding:1.25rem 0;border-bottom:var(--rule)}
-.offers li:first-child{border-top:var(--rule)}
-.offers b{font-weight:600;font-size:1.04rem}
-.offers .basis{font-family:var(--mono);font-size:.78rem;color:var(--amber);
-  margin-left:.65rem}
-.offers p{margin:.4rem 0 0;color:var(--slate);font-size:.95rem}
+.gap-band{background:var(--navy);border-top:3px solid var(--blue);padding:64px 0}
+.gap-band .section-number{color:var(--blue-light)}
+.gap-band h2{color:var(--paper)}
+.gap-band .section-number::after{background:var(--blue-light)}
+.gap-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-light);margin-bottom:10px}
+.gap-band .gap-caption{color:rgba(252,252,251,.82)}
+.gap-band .gap-math{color:rgba(252,252,251,.55)}
+.gap-band .gap-list{border-top-color:rgba(252,252,251,.18)}
+.gap-band .gap-list li{border-bottom-color:rgba(252,252,251,.16)}
+.gap-band .gap-list .n{color:var(--blue-light)}
+.gap-band .gap-list .t{color:var(--paper)}
 
-footer{border-top:var(--rule);padding:2.5rem 0 3.5rem;font-size:.88rem;color:var(--slate)}
-footer .row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center}
-footer a{text-decoration:none;border-bottom:1px solid var(--hair)}
-footer a:hover{border-color:var(--slate)}
-footer .rt{margin-left:auto}
+/* Changelog */
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:64px;align-items:start}
+.split-head p{max-width:34ch;margin-top:8px;font-size:15px;color:var(--slate)}
+.all-updates{
+  display:inline-block;margin-top:18px;font-family:var(--mono);
+  font-size:10px;color:var(--blue);border-bottom:1px solid rgba(29,78,216,.35);
+  padding-bottom:2px;
+}
+.feed{list-style:none;border-top:var(--rule);position:relative;padding-left:20px}
+.feed::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hair)}
+.feed-item{
+  display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;
+  padding:18px 0;border-bottom:var(--rule);position:relative;
+}
+.feed-item::before{content:"";position:absolute;left:-23px;top:23px;width:5px;height:5px;background:var(--blue);border-radius:50%}
+.feed-item.type-measured::before{background:var(--green)}
+.feed-item.type-release::before{background:var(--blue)}
+.feed-item.type-arena::before{background:var(--blue)}
+.feed-item.type-index::before{background:var(--amber)}
+.feed-item.type-note::before{background:var(--slate)}
+.feed-date{font-family:var(--mono);font-size:10px;color:var(--slate);padding-top:2px}
+.feed-main{min-width:0}
+.feed-type{
+  display:inline-block;margin-bottom:5px;font-family:var(--mono);
+  font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--slate);border:var(--rule);border-radius:2px;padding:2px 5px;
+}
+.feed-type.type-arena,.feed-type.type-release{color:var(--blue);border-color:#BFDBFE;background:var(--blue-soft)}
+.feed-type.type-note{color:var(--slate);background:var(--wash)}
+.feed-type.type-measured{color:var(--green);border-color:#A7F3D0;background:var(--green-soft)}
+.feed-type.type-index{color:var(--amber-ink);border-color:#FDE68A;background:var(--amber-soft)}
+.feed-title{
+  display:block;font-size:16px;font-weight:500;line-height:1.35;color:var(--navy);
+}
+.feed-title:hover{border-bottom:1px solid var(--blue)}
+.feed-main p{margin-top:4px;font-size:13px;line-height:1.5;color:var(--slate)}
 
-@media (max-width:820px){
-  .nav ul{
-    display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);
-    border-bottom:var(--rule);flex-direction:column;gap:0;padding:.5rem var(--gut) 1rem;
+/* Index cards */
+.index-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--hair);border:var(--rule);margin-top:26px;
+}
+.index-card{
+  background:#fff;padding:22px;display:flex;flex-direction:column;min-height:300px;
+  border-top:3px solid var(--blue);
+}
+.index-card.primary{border-top-color:var(--green-light)}
+.index-card:nth-child(3){border-top-color:var(--amber)}
+.index-kicker{
+  font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--blue);
+}
+.index-card.primary .index-kicker{color:var(--green-light)}
+.index-card:nth-child(3) .index-kicker{color:var(--amber-ink)}
+.index-card h3{
+  margin-top:7px;font-family:var(--serif);font-size:23px;font-weight:600;
+  line-height:1.1;letter-spacing:-.015em;color:var(--navy);
+}
+.index-card p{margin-top:12px;font-size:13.5px;line-height:1.55;color:var(--slate)}
+.mini-table{width:100%;border-collapse:collapse;margin-top:16px}
+.mini-table th{
+  padding:5px 0;border-bottom:var(--rule);text-align:left;
+  font-family:var(--mono);font-size:8px;font-weight:500;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--slate);
+}
+.mini-table td{
+  padding:6px 0;border-bottom:var(--rule);font-size:11px;color:var(--ink);
+}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-family:var(--mono)}
+.mini-table .muted-cell{color:var(--slate)}
+.mini-bars{display:grid;gap:9px;margin-top:16px}
+.mini-bar{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.mini-bar-label{font-family:var(--mono);font-size:8.5px;color:rgba(252,252,251,.72);white-space:nowrap}
+.mini-bar-track{height:6px;background:rgba(252,252,251,.14)}
+.mini-bar-track i{display:block;height:100%;background:var(--blue-line)}
+.mini-bar:first-child .mini-bar-track i{background:var(--green-light)}
+.mini-bar-value{font-family:var(--mono);font-size:9.5px;text-align:right;color:var(--paper)}
+.mini-bar:first-child .mini-bar-value{color:var(--amber-light)}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-family:var(--mono);font-size:7.5px;font-weight:600}
+.rank-badge.r1{background:var(--green-soft);color:var(--green)}
+.rank-badge.r2{background:var(--blue-soft);color:var(--blue)}
+.rank-badge.r3{background:var(--wash);color:var(--slate)}
+.index-link{
+  margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:10px;
+  color:var(--blue);
+}
+.index-link span{border-bottom:1px solid rgba(29,78,216,.35);padding-bottom:2px}
+.unit-box{
+  margin-top:16px;border:1px solid #D1E0FF;border-left:3px solid var(--green);
+  background:var(--blue-soft);padding:12px 13px;
+}
+.unit-box .u{
+  font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--navy);
+}
+.unit-box .u .u-token{color:var(--green);font-weight:600}
+.unit-box .u .u-target{color:var(--blue)}
+.unit-box .u .u-floor{color:var(--amber-ink)}
+
+.index-card.primary{background:var(--navy)}
+.index-card.primary .index-kicker{color:rgba(252,252,251,.62)}
+.index-card.primary h3{color:var(--paper)}
+.index-card.primary p{color:rgba(252,252,251,.72)}
+.index-card.primary .mini-table th{color:rgba(252,252,251,.6);border-bottom-color:rgba(252,252,251,.18)}
+.index-card.primary .mini-table td{color:var(--paper);border-bottom-color:rgba(252,252,251,.16)}
+.index-card.primary .mini-table tr:first-child td:last-child{color:var(--amber-light)}
+.index-card.primary .index-link{color:var(--paper)}
+.index-card.primary .index-link span{border-color:rgba(252,252,251,.35)}
+
+/* Steps */
+.steps{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;background:var(--hair);border-top:var(--rule);border-bottom:var(--rule);
+  margin-top:28px;
+}
+.step{background:var(--paper);padding:20px 20px 22px;border-top:2px solid var(--step)}
+.step:nth-child(1){--step:var(--blue)}
+.step:nth-child(2){--step:var(--green)}
+.step:nth-child(3){--step:var(--amber)}
+.step:nth-child(4){--step:var(--navy)}
+.step:nth-child(3) .step-n{color:var(--amber-ink);border-color:var(--amber)}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--step);font-family:var(--mono);font-size:10px;color:var(--step)}
+.step h3{
+  margin-top:12px;font-family:var(--serif);font-size:23px;font-weight:600;
+  color:var(--navy);letter-spacing:-.015em;
+}
+.step p{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--slate)}
+
+/* Offers */
+.offers{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--hair);border:var(--rule);margin-top:26px;
+}
+.offer{background:#fff;padding:24px;display:flex;flex-direction:column;min-height:300px}
+.offer-kicker{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate);
+}
+.offer h3{
+  margin-top:9px;font-family:var(--serif);font-size:25px;font-weight:600;
+  line-height:1.08;letter-spacing:-.015em;color:var(--navy);
+}
+.offer p{margin-top:12px;font-size:14px;line-height:1.55;color:var(--slate)}
+.offer .action{
+  margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:10px;
+  color:var(--navy);
+}
+.offer .action span{border-bottom:1px solid rgba(16,33,71,.35);padding-bottom:2px}
+.offer .code{
+  margin-top:12px;font-family:var(--mono);font-size:10px;color:var(--slate);
+  background:var(--wash);padding:8px 10px;border:var(--rule);
+}
+.code-cmd{color:var(--blue-light)}
+.code-arg{color:rgba(252,252,251,.72)}
+.code-pkg{color:var(--green-light)}
+
+.offer.primary{background:var(--navy);border-top:3px solid var(--green-light)}
+.offer:nth-child(2) .offer-kicker{color:var(--blue)}
+.offer:nth-child(3) .offer-kicker{color:var(--amber-ink)}
+.offer-kicker::before{content:"";display:inline-block;width:5px;height:5px;background:currentColor;margin-right:5px;vertical-align:1px}
+.offer.primary .offer-kicker{color:var(--green-light)}
+.offer.primary h3{color:var(--paper)}
+.offer.primary p{color:rgba(252,252,251,.75)}
+.offer.primary .code{background:rgba(29,78,216,.18);border-color:rgba(147,197,253,.3);color:var(--paper)}
+.offer.primary .action{color:var(--green-light)}
+.offer.primary .action span{border-color:rgba(110,231,183,.35)}
+
+/* Stats band */
+.stats{background:var(--navy);color:var(--paper);padding:46px 0 42px;border-top:3px solid var(--green)}
+.stats .wrap{max-width:var(--wrap)}
+.stats-head{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-bottom:26px}
+.stats-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:rgba(252,252,251,.65)}
+.stats-num{color:var(--blue-light)}
+.stats-note{font-family:var(--mono);font-size:9px;color:rgba(252,252,251,.55);text-align:right}
+.stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(252,252,251,.16);border-top:1px solid rgba(252,252,251,.16);border-bottom:1px solid rgba(252,252,251,.16)}
+.stat{background:var(--navy);padding:18px 18px 16px;display:block;border-top:3px solid rgba(252,252,251,.3)}
+.stat:nth-child(1){border-top-color:var(--amber)}
+.stat:nth-child(2),.stat:nth-child(4){border-top-color:var(--blue-light)}
+.stat:nth-child(3){border-top-color:var(--green-light)}
+.stat:hover .stat-value{color:#fff;border-color:rgba(252,252,251,.6)}
+.stat-value{
+  display:block;white-space:nowrap;font-family:var(--mono);font-size:clamp(1.3rem,2.1vw,1.9rem);
+  line-height:1.1;color:var(--paper);border-bottom:1px solid transparent;
+  transition:border-color .15s;
+}
+.stat:first-child .stat-value{font-size:clamp(1.8rem,2.8vw,2.4rem);color:var(--amber)}
+.stat:last-child .stat-value{font-size:clamp(1.15rem,1.6vw,1.5rem)}
+.stat-label{
+  display:block;margin-top:8px;font-family:var(--mono);font-size:8.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:rgba(252,252,251,.62);
+}
+.stats-source{
+  margin-top:14px;font-family:var(--mono);font-size:9px;line-height:1.6;
+  color:rgba(252,252,251,.55);
+}
+.stats-source a{color:rgba(252,252,251,.8);border-bottom:1px solid rgba(252,252,251,.25)}
+
+/* FAQ */
+.faq{max-width:820px;border-top:var(--rule);margin-top:6px}
+.faq-item{border-bottom:var(--rule)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:17px 0;
+  font-size:16px;font-weight:500;color:var(--navy);position:relative;padding-right:28px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";position:absolute;right:0;top:15px;
+  font-family:var(--mono);font-size:14px;color:var(--blue);
+}
+.faq-item[open] summary::after{content:"\2212";color:var(--amber)}
+.faq-item p{max-width:70ch;padding:0 0 20px;font-size:14.5px;line-height:1.6;color:var(--slate)}
+
+/* Footer */
+.site-footer{border-top:2px solid var(--blue);padding:48px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:48px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:600;font-size:15px}
+.footer-brand img{width:18px;height:21px}
+.footer-blurb{max-width:30ch;margin-top:12px;font-size:13px;line-height:1.55;color:var(--slate)}
+.footer-col h3{
+  font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:12px;
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin:7px 0}
+.footer-col a{font-size:13px;color:var(--ink)}
+.footer-col a:hover{color:var(--blue);border-bottom:1px solid var(--blue)}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+  margin-top:38px;padding-top:16px;border-top:var(--rule);
+  font-family:var(--mono);font-size:9px;line-height:1.6;color:var(--slate);
+}
+.footer-bottom .right{margin-left:auto}
+.footer-bottom a{border-bottom:1px solid var(--hair)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.record a:focus-visible,.gap-band a:focus-visible,.stats a:focus-visible,.index-card.primary a:focus-visible,.offer.primary a:focus-visible{outline-color:var(--blue-light)}
+.chart-note .prov-device{color:var(--green)}
+.chart-note .prov-operator{color:var(--blue)}
+.chart-note .prov-device::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 3px 1px 0}
+.chart-note .prov-operator::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:transparent;border:1px solid currentColor;margin:0 3px 1px 0}
+.footer-bottom a:hover{color:var(--blue);border-color:var(--blue)}
+
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(400px,.9fr);gap:40px}
+  .record{padding:18px 18px 0}
+  .section-grid{grid-template-columns:44px minmax(0,1fr);gap:24px}
+  .gap-grid{gap:40px}
+  .split{gap:40px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .mobile-nav{display:block}
+  .hero{padding:42px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  h1{max-width:14ch}
+  .record{max-width:620px}
+  .section{padding:68px 0}
+  .section-grid{grid-template-columns:1fr;gap:12px}
+  .section-number{padding-top:0}
+  .gap-grid{grid-template-columns:1fr;gap:32px}
+  .gap-number{font-size:clamp(5rem,16vw,7.4rem)}
+  .split{grid-template-columns:1fr;gap:24px}
+  .index-grid,.offers{grid-template-columns:1fr}
+  .index-card,.offer{min-height:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+  .footer-brand-col{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .header-inner{height:60px;gap:12px}
+  .brand{font-size:14px}
+  .brand-tag{display:none}
+  .talk{font-size:12px}
+  .mobile-nav summary{font-size:10px;padding:6px 8px}
+  .mobile-panel{top:60px}
+  .hero{padding:24px 0 36px}
+  .hero-grid{gap:24px}
+  h1{font-size:clamp(2.2rem,10.2vw,3rem);max-width:none}
+  .sub{font-size:16px;margin-top:18px}
+  .btn,.code-chip{min-height:44px}
+  .kicker{font-size:10.5px;gap:8px;margin-bottom:18px}
+  .hero-actions{margin-top:24px;gap:8px}
+  .btn{width:100%}
+  .code-chip{width:100%;max-width:100%;padding-left:10px}
+  .code-chip code{max-width:100%;font-size:11px}
+  .record{padding:15px 14px 0}
+  .record-head{gap:8px;margin:-15px -14px 0;padding:15px 14px 12px}
+  .record-title{font-size:19px}
+  .record-meta{font-size:8px}
+  .record th{font-size:7.5px}
+  .record td{font-size:11px;padding:9px 0}
+  .record td.chip{font-size:11px}
+  .record td.cost{font-size:12px}
+  .record td.prov{font-size:8px}
+  .your-row .your-action{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px}
+  .your-tag{font-size:7px;letter-spacing:.02em;margin-left:5px;padding:1px 3px}
+  .record-foot{font-size:7.5px}
+  .record-desktop{display:none}
+  .record-mobile{display:table}
+  .record-mobile col.m1{width:50%}
+  .record-mobile col.m2{width:19%}
+  .record-mobile col.m3{width:31%}
+  .record-mobile th:nth-child(2){text-align:right;padding-right:10px}
+  .record-mobile td.cost{padding-right:10px}
+  .record-mobile td.prov{padding-left:8px}
+  .record-mobile td.prov a::before{display:none}
+  .section{padding:52px 0}
+  .gap-band{padding:44px 0}
+  h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+  .lede,.finding{font-size:15.5px}
+  .chart-top{padding:10px 12px;gap:6px}
+  .filter{font-size:8px;min-height:23px;padding:0 6px}
+  .filter-note{margin-left:0;font-size:8px;width:100%}
+  .chart-wrap{padding:0}
+  .chart-wrap svg.chart-desktop{display:none}
+  .chart-wrap svg.chart-mobile{display:block}
+  .chart-note{padding:10px 12px;font-size:8px}
+  .table-scroll{display:none}
+  .data-cards{display:block;border-top:var(--rule)}
+  .data-card{border-bottom:var(--rule)}
+  .data-card summary{
+    list-style:none;cursor:pointer;display:grid;
+    grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;
+    padding:12px;position:relative;padding-right:26px;
   }
-  .nav ul.open{display:flex}
-  .nav ul li{width:100%;border-top:var(--rule)}
-  .nav a.link{display:block;padding:.85rem 0;font-size:1rem}
-  .navtoggle{display:block}
-  .grid{grid-template-columns:1fr;gap:.6rem}
-  .num{padding-top:0}
-  .tools{grid-template-columns:1fr}
-  .drops li{grid-template-columns:1fr;gap:.15rem}
-  .bar{grid-template-columns:5rem minmax(0,1fr) auto;gap:.6rem}
-  .hero .wrap{grid-template-columns:1fr;gap:2.5rem}
-  .measure{padding:1.25rem}
-
+  .data-card summary::-webkit-details-marker{display:none}
+  .data-card summary::after{
+    content:"+";position:absolute;right:10px;top:11px;
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+  }
+  .data-card[open] summary::after{content:"\2212"}
+  .card-chip{font-size:12px;font-weight:500;color:var(--navy)}
+  .card-cost{grid-row:1 / 3;grid-column:2;align-self:center;font-family:var(--mono);font-size:12px;color:var(--navy)}
+  .card-prov{grid-column:1;font-family:var(--mono);font-size:8px;color:var(--slate)}
+  .card-prov.prov-device{color:var(--green)}
+  .card-prov.prov-operator{color:var(--blue)}
+  .card-prov.prov-device::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}
+  .card-prov.prov-operator::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:transparent;border:1px solid currentColor;margin-right:3px;vertical-align:1px}
+  .data-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:0 12px 10px}
+  .data-card dl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:var(--rule)}
+  .data-card dt{font-family:var(--mono);font-size:8px;color:var(--slate)}
+  .data-card dd{font-family:var(--mono);font-size:9px;color:var(--ink);text-align:right}
+  .card-source{display:block;padding:0 12px 12px;font-family:var(--mono);font-size:8px;color:var(--navy);text-decoration:underline}
+  .chart-foot{font-size:8px;padding:10px 12px}
+  .gap-number{font-size:clamp(4.6rem,20vw,6.8rem)}
+  .gap-label{font-size:8.5px}
+  .gap-caption{font-size:15px}
+  .gap-list li{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:15px 0}
+  .gap-list .t{font-size:15px}
+  .feed-item{grid-template-columns:1fr;gap:4px;padding:15px 0}
+  .feed{padding-left:16px}
+  .feed-item::before{left:-19px;top:20px}
+  .feed-date{font-size:9px}
+  .feed-title{font-size:15px}
+  .feed-main p{font-size:12.5px}
+  .steps{grid-template-columns:1fr}
+  .step{padding:16px 0}
+  .step-n{width:26px;height:26px}
+  .step h3{margin-top:10px}
+  .index-card,.offer{padding:18px}
+  .stats{padding:34px 0 30px}
+  .stats-head{display:block;margin-bottom:18px}
+  .stats-note{text-align:left;margin-top:6px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:14px 12px}
+  .stat:last-child{grid-column:1 / -1}
+  .stat-value{font-size:1.3rem}
+  .faq-item summary{font-size:15px}
+  .site-footer{padding:34px 0 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:26px}
+  .footer-brand-col{grid-column:1 / -1}
+  .footer-col:last-child{grid-column:1 / -1}
+  .footer-col:last-child ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .footer-bottom{display:block}
+  .footer-bottom .right{display:block;margin-left:0;margin-top:8px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){
+  :root{--pad:16px}
+  .record-title{font-size:17px}
+  .record-meta{font-size:7.5px}
+  .record td.prov{font-size:7.5px}
+  .gap-number{font-size:4.4rem}
+}
+@media (max-width:340px){
+  .record-head{gap:4px}
+  .record-title{font-size:15px}
+  .record-meta{font-size:6.5px}
+  .record-mobile col.m1{width:48%}
+  .record-mobile col.m2{width:19%}
+  .record-mobile col.m3{width:33%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="wrap">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
     <a class="brand" href="/">
-      <img src="data:image/png;base64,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" alt="" width="20" height="24">
+      <img src="/assets/reckon-mark-36.png" alt="" width="18" height="21">
       <span>Reckon Research</span>
+      <span class="brand-tag">Public record</span>
     </a>
-    <button class="navtoggle" aria-expanded="false" aria-controls="navmenu">Menu</button>
-    <ul id="navmenu">
-      <li><a class="link" href="/infrastructure/">Infrastructure</a></li>
-      <li><a class="link" href="/index/">The Index</a></li>
-      <li><a class="link" href="/audit/">Audit notes</a></li>
-      <li><a class="link" href="/research/">Research</a></li>
-      <li><a class="link" href="/#working-together">Pricing</a></li>
-      <li><a class="link" href="https://docs.reckonresearch.com">Docs</a></li>
-      <li><a class="link" href="/contact/">Contact</a></li>
+    <ul class="nav-links" role="list">
+      <li><a href="/index/">Index</a></li>
+      <li><a href="https://arena.reckonresearch.com/">Arena</a></li>
+      <li><a href="/infrastructure/">berth</a></li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="https://docs.reckonresearch.com">Docs</a></li>
+      <li><a href="/contact/">Contact</a></li>
     </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-    <p class="proof">Two workloads. Same model, best hardware for each. 40x apart.</p>
-    <h1>Adaptive placement infrastructure for AI inference</h1>
-    <p class="sub">To measure what compute produces, and move every workload to where it produces most.</p>
-    <div class="cta">
-      <a class="btn" href="https://themissingmeter.org">Read the paper &rarr;</a>
-      <code class="install">pip install berth-placement</code>
-    </div>
-    </div>
-
-    <!-- The signature. Two production services, same weights, same hardware,
-         same target met. Drawn to scale so the gap is the point rather than
-         the numbers. This is the finding, not an illustration of it. -->
-    <div class="measure">
-      <p class="measure-head">Two services &middot; identical weights &middot; each already on its cheapest feasible placement</p>
-      <div class="bars">
-        <div class="bar">
-          <span class="bar-name">Service A</span>
-          <div class="bar-track"><div class="bar-fill" style="width:2.5%"></div></div>
-          <span class="bar-val">$1.06</span>
-        </div>
-        <div class="bar hi">
-          <span class="bar-name">Service B</span>
-          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-          <span class="bar-val">$41.86</span>
-        </div>
-      </div>
-      <p class="measure-note">Cost per million served tokens. The difference is workload shape, not hardware. Neither team could see it, because no metric they had was denominated in delivered work.</p>
-    </div>
+    <a class="talk" href="mailto:hello@reckonresearch.com?subject=Talk%20to%20Reckon">Talk to us</a>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav class="mobile-panel" aria-label="Mobile navigation">
+        <a href="/index/">Index</a>
+        <a href="https://arena.reckonresearch.com/">Arena</a>
+        <a href="/infrastructure/">berth</a>
+        <a href="/research/">Research</a>
+        <a href="https://docs.reckonresearch.com">Docs</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">1.0</div>
-    <div class="body">
-      <p class="lede ink"><strong>AI is the first trillion-dollar infrastructure that cannot yet state, in a standard unit, what its output costs.</strong></p>
-      <p>That spending buys hours. What anyone actually needs is work delivered before a deadline. No standard unit connects the two, so nobody can say what a workload costs, compare two places to run it, or prove a change made anything better.</p>
-      <p class="ink">Every efficiency gain in AI today is unmeasurable. It is why capital cannot tell a good decision from a lucky one, and why two teams running the same model, each on the cheapest hardware that meets their target, can be 40x apart on what a delivered token costs them.</p>
-      <p class="ink"><strong>We built the missing meter, and the system that acts on what it reads.</strong></p>
-    </div>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">2.0</div>
-    <div class="body">
-      <h2>The unit</h2>
-      <div class="defn">
-        <div><span class="term">The served token</span><span class="abbr">SVT</span></div>
-        <p class="gloss">One output token delivered inside its service-level objective and above its quality floor.</p>
-        <p class="unit">price notation &nbsp;$/MSVT&nbsp; &middot; &nbsp;dollars per million served tokens</p>
-      </div>
-      <p class="ink">A token that arrives after its deadline is not a cheap token. It is not a token.</p>
-      <p>Every existing measure drops something.</p>
-      <ul class="drops">
-        <li><span class="m">$ / GPU-hour</span><span class="d">drops the output</span></li>
-        <li><span class="m">$ / raw token</span><span class="d">drops the deadline and the quality</span></li>
-        <li><span class="m">benchmarks</span><span class="d">drop the price</span></li>
-        <li><span class="m">uptime SLAs</span><span class="d">drop everything but the deadline</span></li>
-      </ul>
-      <p class="ink">The served token is the first measure of AI compute that carries all of it at once: the work, the deadline, the quality, and the invoice.</p>
-      <div class="pull">The specification is published, and anyone may use it, including the people who compete with us. <strong>A unit nobody else may use is not a unit.</strong></div>
-      <div class="links">
-        <a href="https://themissingmeter.org">The Missing Meter</a>
-        <a href="https://docs.reckonresearch.com/the-unit/">The specification</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">3.0</div>
-    <div class="body">
-      <h2>Adaptive placement</h2>
-      <p class="lede ink">Deciding which chip, which provider, and at which price a model should run under a stated p99, then moving it as prices, capacity, and traffic shift.</p>
-      <p><strong>The problem:</strong> that answer changes. A model version ships. A price moves. Traffic shifts. Most teams decide once and never check.</p>
-      <p class="ink"><strong>What makes it adaptive:</strong> it never stops deciding. Prices move, models ship, capacity changes. So does the right placement.</p>
-      <div class="links">
-        <a href="/infrastructure/">How it works</a>
-        <a href="https://docs.reckonresearch.com/quickstart/">Run it yourself</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">4.0</div>
-    <div class="body">
-      <h2>The infrastructure</h2>
-      <p>Three pieces. The unit is measured, the measurement is checked, and the decision is acted on.</p>
-      <div class="tools">
-        <div class="tool">
-          <h3>berth</h3>
-          <p>Predicts what a workload costs and how fast it runs on a given accelerator, before you rent it.</p>
+<main id="main" tabindex="-1">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker"><span class="knum">1.0</span><span>Same model. Same target. <b>3.5x</b> apart.</span></p>
+        <h1><span>What compute</span> <span>produces, measured.</span></h1>
+        <p class="sub">Reckon measures cost per served token on every chip, for your workload, and moves the workload to where it produces most.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/index/">See the index <span class="arrow">&rarr;</span></a>
+          <div class="code-chip">
+            <code>pip install berth-placement</code>
+            <button class="copy" type="button" data-copy="pip install berth-placement" aria-label="Copy the berth install command">Copy</button>
+          </div>
         </div>
-        <div class="tool">
-          <h3>sounding</h3>
-          <p>Measures the real thing and checks the prediction.</p>
+        <p class="hero-note">Free to read. Apache-2.0 to run.</p>
+      </div>
+
+      <aside class="record" id="placement-record" aria-label="Voice-agent placement record">
+        <div class="record-head">
+          <div>
+            <div class="record-kicker">Placement record</div>
+            <div class="record-title">llama3-8b / voice agent</div>
+          </div>
+          <div class="record-meta">512 prompt / 128 output<br> p95 300 ms first token<br> p95 50 ms per token</div>
         </div>
-        <div class="tool">
-          <h3>pilot</h3>
-          <p>Watches for change, adapts the placement, and proves what the change saved.</p>
+        <table class="record-desktop">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+          <caption class="sr-only">Five measured voice-agent placements, sorted by cost per million served tokens.</caption>
+          <thead>
+            <tr><th scope="col">Chip</th><th scope="col">Stack</th><th scope="col">$/M served</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="chip">AMD Instinct MI300X</td><td class="stack">vLLM</td><td class="cost" style="--bar:20.3%">$0.49</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/mi300x_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA H100 PCIe</td><td class="stack">vLLM</td><td class="cost" style="--bar:46.0%">$1.11</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-pcie_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA A100 80GB</td><td class="stack">vLLM</td><td class="cost" style="--bar:66.9%">$1.62</td><td class="prov prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/a100-80g_llama3-8b.jsonl">device-captured</a></td></tr><tr><td class="chip">NVIDIA L40S</td><td class="stack">vLLM</td><td class="cost" style="--bar:70.9%">$1.71</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/l40s_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA H100 SXM</td><td class="stack">vLLM</td><td class="cost" style="--bar:72.0%">$1.74</td><td class="prov prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-sxm_llama3-8b.jsonl">device-captured</a></td></tr>
+            <tr class="your-row"><td colspan="4"><div class="your-action"><span class="your-label">Your workload <span class="your-tag">not measured</span></span><a href="https://docs.reckonresearch.com/quickstart/">Estimate with berth &rarr;</a></div></td></tr>
+          </tbody>
+        </table>
+        <table class="record-mobile">
+          <colgroup><col class="m1"><col class="m2"><col class="m3"></colgroup>
+          <caption class="sr-only">Five measured voice-agent placements, sorted by cost per million served tokens.</caption>
+          <thead>
+            <tr><th scope="col">Chip</th><th scope="col">$/M</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="chip">AMD Instinct MI300X</td><td class="cost" style="--bar:20.3%">$0.49</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/mi300x_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA H100 PCIe</td><td class="cost" style="--bar:46.0%">$1.11</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-pcie_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA A100 80GB</td><td class="cost" style="--bar:66.9%">$1.62</td><td class="prov prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/a100-80g_llama3-8b.jsonl">device-captured</a></td></tr><tr><td class="chip">NVIDIA L40S</td><td class="cost" style="--bar:70.9%">$1.71</td><td class="prov prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/l40s_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="chip">NVIDIA H100 SXM</td><td class="cost" style="--bar:72.0%">$1.74</td><td class="prov prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-sxm_llama3-8b.jsonl">device-captured</a></td></tr>
+            <tr class="your-row"><td colspan="3"><div class="your-action"><span class="your-label">Your workload <span class="your-tag">not measured</span></span><a href="https://docs.reckonresearch.com/quickstart/">Estimate with berth &rarr;</a></div></td></tr>
+          </tbody>
+        </table>
+        <p class="record-foot">5 of 7 measured cells. 60 traces per cell. Stack: vLLM per the P0 runbook. Cost and latency are p95.</p>
+      </aside>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="chart-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">2.0</div>
+      <div class="section-body">
+        <h2 id="chart-heading">Any workload. Any chip. One unit.</h2>
+        <p class="finding">The rule is the same for every workload: cost per million served tokens at your target. In this first record, the voice-agent target, AMD Instinct MI300X is both the cheapest and the fastest measured placement, so it is the only point on this Pareto frontier. The most expensive placement costs $1.74 per million served tokens.</p>
+
+        <div class="chart-card">
+          <div class="chart-top">
+            <span class="filter selected">Voice agent</span>
+            <span class="filter">5 of 7 measured cells</span>
+            <span class="filter">p95 300 ms / 50 ms</span>
+            <span class="filter-note">bf16 llama3-8b, batch limit 32</span>
+          </div>
+          <div class="chart-wrap">
+            <svg class="chart-desktop" viewBox="0 0 900 440" role="img" aria-labelledby="chart-title-d chart-desc-d"><title id="chart-title-d">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-d">A scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. Five measured bf16 llama3-8b placements appear. AMD Instinct MI300X is the only non-dominated point and sits at $0.49 and 1,349.2 tokens per second.</desc><rect width="900" height="440" fill="#102147"/><rect x="74" y="28" width="640.8" height="198.8" fill="rgba(52,211,153,0.09)"/><line x1="74" y1="404.0" x2="866" y2="404.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="407.5" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">0</text><line x1="74" y1="328.8" x2="866" y2="328.8" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="332.3" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">300</text><line x1="74" y1="253.6" x2="866" y2="253.6" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="257.1" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">600</text><line x1="74" y1="178.4" x2="866" y2="178.4" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="181.9" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">900</text><line x1="74" y1="103.2" x2="866" y2="103.2" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="106.7" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">1,200</text><line x1="74" y1="28.0" x2="866" y2="28.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="64" y="31.5" text-anchor="end" font-size="10" fill="rgba(252,252,251,0.62)">1,500</text><line x1="74.0" y1="404" x2="74.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="74.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$0</text><line x1="272.0" y1="404" x2="272.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="272.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$0.5</text><line x1="470.0" y1="404" x2="470.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="470.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$1</text><line x1="668.0" y1="404" x2="668.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="668.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$1.5</text><line x1="866.0" y1="404" x2="866.0" y2="409" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="866.0" y="426" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.62)">$2</text><line x1="74" y1="404" x2="866" y2="404" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="74" y1="28" x2="74" y2="404" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="714.8" y1="28" x2="714.8" y2="404" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/><line x1="74" y1="226.8" x2="866" y2="226.8" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/><text x="718.8" y="40" font-size="8.5" fill="#93C5FD">median $1.62</text><text x="80" y="220.8" font-size="8.5" fill="#93C5FD">median 707 tok/s</text><text x="90" y="106" font-size="9" letter-spacing="0.08em" fill="#6EE7B7">BEST VALUE</text><text x="90" y="120" font-size="8.5" fill="rgba(252,252,251,0.62)">below median cost, above median throughput: 2 of 5</text><path d="M 74 65.8 H 268.9 V 28" fill="none" stroke="#B4740B" stroke-width="1.4" stroke-dasharray="4 4"/><text x="82" y="57.8" font-size="8.5" letter-spacing="0.06em" fill="#F5C26B">PARETO FRONTIER</text><circle cx="268.9" cy="65.8" r="10" fill="none" stroke="#B4740B" stroke-width="1.4"/><circle cx="268.9" cy="65.8" r="5" fill="#B4740B"><title>AMD Instinct MI300X: $0.49 per million served tokens, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="514.9" cy="222.8" r="5" fill="#102147" stroke="#60A5FA" stroke-width="1.4"><title>NVIDIA H100 PCIe: $1.11 per million served tokens, 722.9 tokens per second, operator-reported</title></circle><circle cx="714.8" cy="309.6" r="5" fill="#34D399" stroke="#6EE7B7" stroke-width="1.4"><title>NVIDIA A100 80GB: $1.62 per million served tokens, 376.5 tokens per second, device-captured</title></circle><circle cx="752.9" cy="359.7" r="5" fill="#102147" stroke="#60A5FA" stroke-width="1.4"><title>NVIDIA L40S: $1.71 per million served tokens, 176.6 tokens per second, operator-reported</title></circle><circle cx="763.8" cy="226.8" r="5" fill="#34D399" stroke="#6EE7B7" stroke-width="1.4"><title>NVIDIA H100 SXM: $1.74 per million served tokens, 706.8 tokens per second, device-captured</title></circle><text x="286.9" y="61.8" font-size="11" font-weight="600" fill="rgba(252,252,251,0.82)">AMD Instinct MI300X</text><text x="286.9" y="75.8" font-size="9" fill="rgba(252,252,251,0.62)">$0.49 / 1,349.2 tok/s</text><circle cx="84" cy="376" r="5" fill="#34D399" stroke="#6EE7B7" stroke-width="1.2"/><text x="94" y="379" font-size="8.5" fill="rgba(252,252,251,0.62)">device-captured</text><circle cx="198" cy="376" r="5" fill="#102147" stroke="#60A5FA" stroke-width="1.2"/><text x="208" y="379" font-size="8.5" fill="rgba(252,252,251,0.62)">operator-reported</text><text x="470.0" y="434" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.82)">Cost per million served tokens ($)</text><text x="18" y="216.0" text-anchor="middle" font-size="10" fill="rgba(252,252,251,0.82)" transform="rotate(-90 18 216.0)">Served throughput (tokens/s)</text></svg>
+            <svg class="chart-mobile" viewBox="0 0 380 360" role="img" aria-labelledby="chart-title-m chart-desc-m"><title id="chart-title-m">Cost and served throughput for five measured voice-agent placements</title><desc id="chart-desc-m">A compact scatter chart. The x axis is cost per million served tokens from zero to two dollars. The y axis is served throughput from zero to 1,500 tokens per second. AMD Instinct MI300X is the only non-dominated point at $0.49 and 1,349.2 tokens per second.</desc><rect width="380" height="360" fill="#102147"/><rect x="48" y="24" width="255.7" height="148.1" fill="rgba(52,211,153,0.12)"/><line x1="48" y1="304.0" x2="364" y2="304.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="307.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">0</text><line x1="48" y1="164.0" x2="364" y2="164.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="167.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">750</text><line x1="48" y1="24.0" x2="364" y2="24.0" stroke="rgba(252,252,251,0.14)" stroke-width="1"/><text x="41" y="27.0" text-anchor="end" font-size="8" fill="rgba(252,252,251,0.62)">1,500</text><line x1="48.0" y1="304" x2="48.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="48.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$0</text><line x1="206.0" y1="304" x2="206.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="206.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$1</text><line x1="364.0" y1="304" x2="364.0" y2="308" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><text x="364.0" y="322" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.62)">$2</text><line x1="48" y1="304" x2="364" y2="304" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="48" y1="24" x2="48" y2="304" stroke="rgba(252,252,251,0.28)" stroke-width="1"/><line x1="303.7" y1="24" x2="303.7" y2="304" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/><line x1="48" y1="172.1" x2="364" y2="172.1" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/><text x="299.7" y="16" text-anchor="end" font-size="7.5" fill="#93C5FD">median $1.62</text><text x="53" y="167.1" font-size="7.5" fill="#93C5FD">median 707</text><text x="58" y="94" font-size="7.5" letter-spacing="0.06em" fill="#6EE7B7">BEST VALUE</text><text x="58" y="106" font-size="7.5" fill="rgba(252,252,251,0.62)">2 of 5</text><path d="M 48 52.2 H 125.8 V 24" fill="none" stroke="#B4740B" stroke-width="1.2" stroke-dasharray="3 4"/><text x="53" y="46.2" font-size="7" letter-spacing="0.05em" fill="#F5C26B">PARETO</text><circle cx="125.8" cy="52.2" r="8" fill="none" stroke="#B4740B" stroke-width="1.2"/><circle cx="125.8" cy="52.2" r="4" fill="#B4740B"><title>AMD Instinct MI300X: $0.49, 1,349.2 tokens per second, operator-reported</title></circle><circle cx="223.9" cy="169.1" r="4" fill="#102147" stroke="#60A5FA" stroke-width="1.2"><title>NVIDIA H100 PCIe: $1.11, 722.9 tokens per second, operator-reported</title></circle><circle cx="303.7" cy="233.7" r="4" fill="#34D399" stroke="#6EE7B7" stroke-width="1.2"><title>NVIDIA A100 80GB: $1.62, 376.5 tokens per second, device-captured</title></circle><circle cx="318.9" cy="271.0" r="4" fill="#102147" stroke="#60A5FA" stroke-width="1.2"><title>NVIDIA L40S: $1.71, 176.6 tokens per second, operator-reported</title></circle><circle cx="323.2" cy="172.1" r="4" fill="#34D399" stroke="#6EE7B7" stroke-width="1.2"><title>NVIDIA H100 SXM: $1.74, 706.8 tokens per second, device-captured</title></circle><text x="137.8" y="50.2" font-size="9" font-weight="600" fill="rgba(252,252,251,0.82)">MI300X</text><text x="137.8" y="61.2" font-size="7.5" fill="rgba(252,252,251,0.62)">$0.49</text><text x="206.0" y="338" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.82)">Cost per million served tokens ($)</text><text x="12" y="164.0" text-anchor="middle" font-size="8" fill="rgba(252,252,251,0.82)" transform="rotate(-90 12 164.0)">Served throughput (tok/s)</text></svg>
+          </div>
+          <p class="chart-note">The shaded quadrant is below median cost ($1.6183) and above median throughput (706.8 tok/s). It contains 2 of 5 measured placements. The frontier has 1 non-dominated point at this target. Filled points are <span class="prov-device">device-captured</span>; open points are <span class="prov-operator">operator-reported</span>.</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <caption>Voice-agent placement record, sorted by cost per million served tokens. All values are p95.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Chip</th>
+                  <th scope="col">Batch</th>
+                  <th scope="col">$/M served</th>
+                  <th scope="col">Throughput (tok/s)</th>
+                  <th scope="col">First token (ms)</th>
+                  <th scope="col">Per token (ms)</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="rank">1</td><td class="chip"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/mi300x_llama3-8b.jsonl">AMD Instinct MI300X</a></td><td>8</td><td class="num">$0.49</td><td class="num">1,349.2</td><td class="num">171.4</td><td class="num">5.93</td><td class="prov-cell prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/mi300x_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="rank">2</td><td class="chip"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-pcie_llama3-8b.jsonl">NVIDIA H100 PCIe</a></td><td>8</td><td class="num">$1.11</td><td class="num">722.9</td><td class="num">255.7</td><td class="num">11.10</td><td class="prov-cell prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-pcie_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="rank">3</td><td class="chip"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/a100-80g_llama3-8b.jsonl">NVIDIA A100 80GB</a></td><td>4</td><td class="num">$1.62</td><td class="num">376.5</td><td class="num">194.8</td><td class="num">10.64</td><td class="prov-cell prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/a100-80g_llama3-8b.jsonl">device-captured</a></td></tr><tr><td class="rank">4</td><td class="chip"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/l40s_llama3-8b.jsonl">NVIDIA L40S</a></td><td>4</td><td class="num">$1.71</td><td class="num">176.6</td><td class="num">260.9</td><td class="num">22.65</td><td class="prov-cell prov-operator"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/l40s_llama3-8b.jsonl">operator-reported</a></td></tr><tr><td class="rank">5</td><td class="chip"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-sxm_llama3-8b.jsonl">NVIDIA H100 SXM</a></td><td>8</td><td class="num">$1.74</td><td class="num">706.8</td><td class="num">182.7</td><td class="num">11.43</td><td class="prov-cell prov-device"><a href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-sxm_llama3-8b.jsonl">device-captured</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="data-cards" aria-label="Voice-agent placement record">
+            <details class="data-card"><summary><span class="card-chip">AMD Instinct MI300X</span><span class="card-cost">$0.49</span><span class="card-prov prov-operator">operator-reported</span></summary><dl><div><dt>Batch</dt><dd>8</dd></div><div><dt>Throughput</dt><dd>1,349.2 tok/s</dd></div><div><dt>p95 first token</dt><dd>171.4 ms</dd></div><div><dt>p95 per token</dt><dd>5.93 ms</dd></div><div><dt>Stack</dt><dd>vLLM</dd></div></dl><a class="card-source" href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/mi300x_llama3-8b.jsonl">Open the source cell</a></details><details class="data-card"><summary><span class="card-chip">NVIDIA H100 PCIe</span><span class="card-cost">$1.11</span><span class="card-prov prov-operator">operator-reported</span></summary><dl><div><dt>Batch</dt><dd>8</dd></div><div><dt>Throughput</dt><dd>722.9 tok/s</dd></div><div><dt>p95 first token</dt><dd>255.7 ms</dd></div><div><dt>p95 per token</dt><dd>11.10 ms</dd></div><div><dt>Stack</dt><dd>vLLM</dd></div></dl><a class="card-source" href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-pcie_llama3-8b.jsonl">Open the source cell</a></details><details class="data-card"><summary><span class="card-chip">NVIDIA A100 80GB</span><span class="card-cost">$1.62</span><span class="card-prov prov-device">device-captured</span></summary><dl><div><dt>Batch</dt><dd>4</dd></div><div><dt>Throughput</dt><dd>376.5 tok/s</dd></div><div><dt>p95 first token</dt><dd>194.8 ms</dd></div><div><dt>p95 per token</dt><dd>10.64 ms</dd></div><div><dt>Stack</dt><dd>vLLM</dd></div></dl><a class="card-source" href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/a100-80g_llama3-8b.jsonl">Open the source cell</a></details><details class="data-card"><summary><span class="card-chip">NVIDIA L40S</span><span class="card-cost">$1.71</span><span class="card-prov prov-operator">operator-reported</span></summary><dl><div><dt>Batch</dt><dd>4</dd></div><div><dt>Throughput</dt><dd>176.6 tok/s</dd></div><div><dt>p95 first token</dt><dd>260.9 ms</dd></div><div><dt>p95 per token</dt><dd>22.65 ms</dd></div><div><dt>Stack</dt><dd>vLLM</dd></div></dl><a class="card-source" href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/l40s_llama3-8b.jsonl">Open the source cell</a></details><details class="data-card"><summary><span class="card-chip">NVIDIA H100 SXM</span><span class="card-cost">$1.74</span><span class="card-prov prov-device">device-captured</span></summary><dl><div><dt>Batch</dt><dd>8</dd></div><div><dt>Throughput</dt><dd>706.8 tok/s</dd></div><div><dt>p95 first token</dt><dd>182.7 ms</dd></div><div><dt>p95 per token</dt><dd>11.43 ms</dd></div><div><dt>Stack</dt><dd>vLLM</dd></div></dl><a class="card-source" href="https://github.com/reckonresearch/reckon/blob/167bfa50806c8043ce4dec767c1960029b2cca2a/data/measured/h100-sxm_llama3-8b.jsonl">Open the source cell</a></details>
+          </div>
+          <div class="chart-foot">
+            <span>Corpus schema 5. 7 measured cells, 420 traces. Last updated Nov 8, 2026.</span>
+            <span><a href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md">Source cells</a> / <a href="https://docs.reckonresearch.com/the-unit/">Method</a></span>
+          </div>
         </div>
       </div>
-      <pre><span class="p">$</span> pip install berth-placement</pre>
-      <p style="margin-top:1.2rem">All open source. All reproducible from published traces.</p>
-      <div class="links"><a href="/infrastructure/">Infrastructure</a></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">5.0</div>
-    <div class="body">
-      <h2>It is arithmetic</h2>
-      <p class="ink">The model is a page of physics: bytes moved, work done, time under load. No learned components and no training data, so every number is auditable by hand.</p>
-      <p>That matters because an answer is only worth having if you can check it. Every prediction ships with the term that produced it and a label saying whether that term rests on a measurement or a specification sheet.</p>
-      <p>Where the physics stops describing the machine, we will learn the difference. Knowing exactly where it stops is what makes that possible, and mapping that boundary is the research.</p>
-    </div>
-  </div>
-</section>
-
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">6.0</div>
-    <div class="body">
-      <h2>Measured, and published either way</h2>
-      <p class="ink">An untuned model, fitted on one accelerator, predicts hardware it has never seen to within ten percent. The bar was set and published before the first measurement was taken.</p>
-      <p>Every trace is downloadable. Every number is reproducible. When the instrument itself is wrong, we publish that too, with the mechanism and the test that catches it if it returns.</p>
-      <div class="pull"><strong>A measurement tool that has never been caught lying has not been used hard enough.</strong></div>
-      <div class="links">
-        <a href="/index/">The Placement Index</a>
-        <a href="/validation/">Validation</a>
-        <a href="/research/">How we work</a>
+  <section class="section gap-band" aria-labelledby="gap-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">3.0</div>
+      <div class="section-body">
+        <h2 id="gap-heading">The gap is in the unit.</h2>
+        <div class="gap-grid">
+          <div>
+            <div class="gap-label">Measured spread / p95</div>
+            <div class="gap-number">3.5<span>x</span></div>
+            <div class="gap-scale">
+              <span class="gap-end"><b>$0.49</b><small>cheapest</small></span>
+              <span class="gap-track" aria-hidden="true"></span>
+              <span class="gap-end right"><b>$1.74</b><small>most expensive</small></span>
+            </div>
+            <p class="gap-caption">Between the cheapest and the most expensive measured placement of llama3-8b at the voice-agent target.</p>
+            <p class="gap-math">1.7420 / 0.4922 = 3.5395, shown as 3.5x.<br> Cost per million served tokens, p95.</p>
+          </div>
+          <ul class="gap-list">
+            <li><span class="n">01</span><span class="t">Compute is priced in GPU-hours, not delivered work.</span></li>
+            <li><span class="n">02</span><span class="t">Spec sheets do not predict served throughput.</span></li>
+            <li><span class="n">03</span><span class="t">Nobody measures the same workload across chips.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">7.0</div>
-    <div class="body" id="working-together">
-      <h2>Working together</h2>
-      <p>The instrument is free and stays free. What we sell is holding a
-      placement correct over time, and proving it.</p>
-
-      <ul class="offers">
-        <li>
-          <b>Placement assurance</b>
-          <span class="basis">per workload class, per year</span>
-          <p>We hold a class against its service level, re-measure when the
-          corpus moves, and issue a conforming receipt each quarter. A class is
-          one model, one serving configuration, one service level.</p>
-        </li>
-        <li>
-          <b>Adaptive placement</b>
-          <span class="basis">a share of measured savings</span>
-          <p>Above a threshold, we are paid on the difference we prove under the
-          published Holdout Protocol. Below it the holdout costs more than the
-          arrangement returns, assurance is the right instrument, and we will
-          say so.</p>
-        </li>
-        <li>
-          <b>Corpus access</b>
-          <span class="basis">per seat, per year</span>
-          <p>The measurement record, for allocators, lenders and operators
-          underwriting compute. Including series nobody else publishes.</p>
-        </li>
-      </ul>
-
-      <div class="pull"><strong>No provider ever pays.</strong> Not for routing,
-      not for ranking, not for placement in the Index. Buy-side only, and every
-      data sale is disclosed.</div>
-
-      <div class="links">
-        <a href="mailto:hello@reckonresearch.com?subject=Placement%20assurance">Talk to us</a>
-        <a href="https://docs.reckonresearch.com/holdout/">How a saving is proven</a>
+  <section class="section" aria-labelledby="changelog-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">4.0</div>
+      <div class="section-body">
+        <div class="split">
+          <div class="split-head">
+            <h2 id="changelog-heading">What changed.</h2>
+            <p>Dated entries from the repositories. Newest first.</p>
+            <a class="all-updates" href="https://github.com/reckonresearch/reckon/blob/main/CHANGELOG.md">All updates &rarr;</a>
+          </div>
+          <ul class="feed">
+            <li class="feed-item type-arena"><div class="feed-date">Dec 5, 2026</div><div class="feed-main"><span class="feed-type type-arena">Arena</span><a class="feed-title" href="https://arena.reckonresearch.com/">Five dated price quotes added to Chip Arena.</a><p>Each quote now carries its date and source. A price without a date is not a price.</p></div></li><li class="feed-item type-note"><div class="feed-date">Nov 29, 2026</div><div class="feed-main"><span class="feed-type type-note">Note</span><a class="feed-title" href="https://github.com/reckonresearch/reckonresearch.github.io/commit/c9e7ec4">Audit notes rewritten for a first-time reader.</a><p>The audit note now separates what the run shows, what it does not, and where every figure comes from.</p></div></li><li class="feed-item type-release"><div class="feed-date">Nov 28, 2026</div><div class="feed-main"><span class="feed-type type-release">Release</span><a class="feed-title" href="https://github.com/reckonresearch/reckon/blob/main/CHANGELOG.md">berth audit ships.</a><p>A one-page audit note for one measured cell, with every figure checked against its source line.</p></div></li><li class="feed-item type-measured"><div class="feed-date">Nov 8, 2026</div><div class="feed-main"><span class="feed-type type-measured">Measured</span><a class="feed-title" href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md">Seven measured cells consolidated.</a><p>420 traces across five accelerators and two models, with device or operator provenance on every cell.</p></div></li><li class="feed-item type-index"><div class="feed-date">Aug 3, 2026</div><div class="feed-main"><span class="feed-type type-index">Index</span><a class="feed-title" href="https://github.com/reckonresearch/reckonresearch.github.io/commit/8695f6d">The Placement Index opens.</a><p>Cost per million served tokens, one cell at a time, with measured and estimated values marked.</p></div></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="blk">
-  <div class="wrap grid">
-    <div class="num">8.0</div>
-    <div class="body">
-      <h2>Working with us</h2>
-      <ul class="ways">
-        <li><b>If you serve your own models</b><span>Use berth and tell us where its numbers are wrong. Bring traces.</span></li>
-        <li><b>If you operate hardware or a cloud</b><span>Contribute measurement access under our published governance.</span></li>
-        <li><b>If you work on performance modelling, systems learning, or market design</b><span>This is a genuine open problem with a deterministic verifier and a live environment attached.</span></li>
-      </ul>
-      <div class="links"><a href="mailto:hello@reckonresearch.com">hello@reckonresearch.com</a></div>
+  <section class="section" aria-labelledby="indexes-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">5.0</div>
+      <div class="section-body">
+        <h2 id="indexes-heading">Three ways into the record.</h2>
+        <div class="index-grid">
+          <article class="index-card primary">
+            <div class="index-kicker">Index 01</div>
+            <h3>Placement index</h3>
+            <div class="mini-bar"><span class="mini-bar-label">MI300X</span><span class="mini-bar-track" aria-hidden="true"><i style="width:28.3%"></i></span><span class="mini-bar-value">$0.49</span></div><div class="mini-bar"><span class="mini-bar-label">H100 PCIe</span><span class="mini-bar-track" aria-hidden="true"><i style="width:63.9%"></i></span><span class="mini-bar-value">$1.11</span></div><div class="mini-bar"><span class="mini-bar-label">A100 80GB</span><span class="mini-bar-track" aria-hidden="true"><i style="width:92.9%"></i></span><span class="mini-bar-value">$1.62</span></div>
+            <p>Cost per million served tokens by chip and stack. Built from measured traces, with estimated cells marked as priors.</p>
+            <a class="index-link" href="/index/"><span>Open the index &rarr;</span></a>
+          </article>
+
+          <article class="index-card">
+            <div class="index-kicker">Index 02</div>
+            <h3>Chip Arena</h3>
+            <table class="mini-table">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Chip</th><th scope="col">$/M</th></tr></thead>
+              <tbody>
+                <tr><td><span class="rank-badge r1">1</span></td><td>MI300X</td><td>$0.49</td></tr>
+                <tr><td><span class="rank-badge r2">2</span></td><td>H100 PCIe</td><td>$1.11</td></tr>
+                <tr><td><span class="rank-badge r3">3</span></td><td>A100 80GB</td><td>$1.62</td></tr>
+              </tbody>
+            </table>
+            <p>Standings across hardware for the selected workload and service target. The rule is cost per served token, never a vendor score.</p>
+            <a class="index-link" href="https://arena.reckonresearch.com/"><span>Open the Arena &rarr;</span></a>
+          </article>
+
+          <article class="index-card">
+            <div class="index-kicker">Index 03</div>
+            <h3>The served token</h3>
+            <div class="unit-box">
+              <div class="u"><span class="u-token">1 output token</span><br> <span class="u-target">inside its latency target</span><br> <span class="u-floor">above its quality floor</span></div>
+            </div>
+            <p>The unit is one output token inside its target and above its floor. The holdout protocol tests whether a claimed saving survives a controlled comparison.</p>
+            <a class="index-link" href="https://docs.reckonresearch.com/the-unit/"><span>Read the specification &rarr;</span></a>
+          </article>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap row">
-    <span>Reckon Research</span>
-    <a href="/infrastructure/">Infrastructure</a>
-    <a href="/index/">The Index</a>
-    <a href="/audit/">Audit notes</a>
-    <a href="/research/">Research</a>
-    <a href="https://docs.reckonresearch.com">Docs</a>
-    <a href="https://github.com/reckonresearch/berth">GitHub</a>
-    <span class="rt">Apache-2.0 &middot; specification CC BY 4.0</span>
+  <section class="section" aria-labelledby="how-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">6.0</div>
+      <div class="section-body">
+        <h2 id="how-heading">How it works.</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step-n">01</div>
+            <h3>Measure</h3>
+            <p>sounding runs the workload on the chip and records the traces.</p>
+          </article>
+          <article class="step">
+            <div class="step-n">02</div>
+            <h3>Model</h3>
+            <p>berth estimates cost and latency for placements that have not been measured.</p>
+          </article>
+          <article class="step">
+            <div class="step-n">03</div>
+            <h3>Place</h3>
+            <p>Choose the chip, stack, and provider against your service target.</p>
+          </article>
+          <article class="step">
+            <div class="step-n">04</div>
+            <h3>Watch</h3>
+            <p>pilot tracks the placement and moves it when the answer changes.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="working-together" aria-labelledby="work-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">7.0</div>
+      <div class="section-body">
+        <h2 id="work-heading">Work with us.</h2>
+        <div class="offers">
+          <article class="offer primary">
+            <div class="offer-kicker">Open source / Apache-2.0</div>
+            <h3>berth</h3>
+            <p>An estimator for the cost and latency of a workload on a given accelerator. Run it before you rent the hardware.</p>
+            <div class="code"><span class="code-cmd">pip</span> <span class="code-arg">install</span> <span class="code-pkg">berth-placement</span></div>
+            <a class="action" href="https://docs.reckonresearch.com/quickstart/"><span>Install berth &rarr;</span></a>
+          </article>
+
+          <article class="offer">
+            <div class="offer-kicker">Private / By arrangement</div>
+            <h3>Private measurement</h3>
+            <p>Your workload, measured on hardware you name. Results stay private and never enter the public record.</p>
+            <a class="action" href="mailto:hello@reckonresearch.com?subject=Private%20measurement"><span>Talk to us &rarr;</span></a>
+          </article>
+
+          <article class="offer">
+            <div class="offer-kicker">Open call / Hardware</div>
+            <h3>Contribute hardware</h3>
+            <p>Chip makers, labs, and operators can put hardware on the Arena. The record names the hardware, not the customer.</p>
+            <a class="action" href="https://arena.reckonresearch.com/contribute"><span>Contribute hardware &rarr;</span></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-labelledby="stats-heading">
+    <div class="wrap">
+      <div class="stats-head">
+        <div class="stats-kicker"><span class="stats-num">8.0</span> / The record in numbers</div>
+        <div class="stats-note">Corpus schema 5. Source files at github.com/reckonresearch/reckon.</div>
+      </div>
+      <h2 class="sr-only" id="stats-heading">The record in numbers</h2>
+      <div class="stats-grid">
+        <a class="stat" href="https://github.com/reckonresearch/reckon/tree/main/data/measured">
+          <span class="stat-value">7</span>
+          <span class="stat-label">Measured cells</span>
+        </a>
+        <a class="stat" href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md#headline-bf16-llama3-8b-set-like-for-like-cross-silicon">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Chips</span>
+        </a>
+        <a class="stat" href="https://github.com/reckonresearch/reckon/blob/main/docs/bench.md">
+          <span class="stat-value">vLLM</span>
+          <span class="stat-label">Serving stack</span>
+        </a>
+        <a class="stat" href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md">
+          <span class="stat-value">420</span>
+          <span class="stat-label">Traces</span>
+        </a>
+        <a class="stat" href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md">
+          <span class="stat-value">Nov 8, 2026</span>
+          <span class="stat-label">Corpus updated</span>
+        </a>
+      </div>
+      <p class="stats-source">The stack is vLLM per the P0 runbook. The version is not recorded per trace. <a href="https://github.com/reckonresearch/reckon/blob/main/data/measured/manifest.json">Manifest</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="wrap section-grid">
+      <div class="section-number" aria-hidden="true">9.0</div>
+      <div class="section-body">
+        <h2 id="faq-heading">Questions, answered.</h2>
+        <div class="faq">
+          <details class="faq-item" open><summary>How do you stay neutral toward hardware vendors?</summary><p>Rankings use one rule: cost per million served tokens for the stated workload and service target. Vendors do not get a featured placement, and vendor logos never appear beside a ranking.</p></details><details class="faq-item"><summary>Can a vendor pay to change a ranking?</summary><p>No. No vendor pays for placement, routing, or a rank. The only paid work on this page is private measurement, and those results never appear in the public record.</p></details><details class="faq-item"><summary>What is a served token?</summary><p>One output token delivered inside its latency target and above its quality floor. A token that arrives after the deadline is not counted as served.</p></details><details class="faq-item"><summary>How do you keep test workloads out of vendor tuning?</summary><p>The workload and the service target are fixed in the harness before the run, and the order of configurations is randomized. Every trace is published afterward, so a reader can check the run instead of trusting a summary.</p></details><details class="faq-item"><summary>Can I reproduce a number?</summary><p>Yes. Each row links to its measured cell, and the quickstart shows how to run the harness on your own hardware. The raw traces are public.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <img src="/assets/reckon-mark-36.png" alt="" width="18" height="21">
+          <span>Reckon Research</span>
+        </div>
+        <p class="footer-blurb">The public measurement record for AI compute. Cost per served token, on the hardware, for the workload.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="/infrastructure/">berth</a></li>
+          <li><a href="/infrastructure/">sounding</a></li>
+          <li><a href="/infrastructure/">pilot</a></li>
+          <li><a href="/index/">Placement index</a></li>
+          <li><a href="https://arena.reckonresearch.com/">Chip Arena</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Research</h3>
+        <ul>
+          <li><a href="https://docs.reckonresearch.com/the-unit/">The served token</a></li>
+          <li><a href="https://themissingmeter.org/">The Missing Meter</a></li>
+          <li><a href="/audit/">Audit notes</a></li>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/research/">Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/reckonresearch">GitHub</a></li>
+          <li><a href="https://reckonresearch.substack.com/">Substack</a></li>
+          <li><a href="mailto:hello@reckonresearch.com">hello@reckonresearch.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Reckon Research</span>
+      <span>Apache-2.0 software. Specification CC BY 4.0.</span>
+      <span class="right"><a href="mailto:hello@reckonresearch.com?subject=Talk%20to%20Reckon">Talk to us</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
-  var t = document.querySelector('.navtoggle'), m = document.getElementById('navmenu');
-  t.addEventListener('click', function () {
-    var open = m.classList.toggle('open');
-    t.setAttribute('aria-expanded', open);
-  });
+(function () {
+  var buttons = document.querySelectorAll("[data-copy]");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () {
+      var text = this.getAttribute("data-copy");
+      var label = this;
+      function done() {
+        label.textContent = "Copied";
+        setTimeout(function () { label.textContent = "Copy"; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        done();
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
