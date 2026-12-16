@@ -466,42 +466,6 @@ h2{
 .gap-band .gap-list .n{color:var(--blue-light)}
 .gap-band .gap-list .t{color:var(--paper)}
 
-/* Changelog */
-.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:64px;align-items:start}
-.split-head p{max-width:34ch;margin-top:8px;font-size:15px;color:var(--slate)}
-.all-updates{
-  display:inline-block;margin-top:18px;font-family:var(--mono);
-  font-size:10px;color:var(--blue);border-bottom:1px solid rgba(29,78,216,.35);
-  padding-bottom:2px;
-}
-.feed{list-style:none;border-top:var(--rule);position:relative;padding-left:20px}
-.feed::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hair)}
-.feed-item{
-  display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;
-  padding:18px 0;border-bottom:var(--rule);position:relative;
-}
-.feed-item::before{content:"";position:absolute;left:-23px;top:23px;width:5px;height:5px;background:var(--blue);border-radius:50%}
-.feed-item.type-measured::before{background:var(--green)}
-.feed-item.type-release::before{background:var(--blue)}
-.feed-item.type-arena::before{background:var(--blue)}
-.feed-item.type-index::before{background:var(--amber)}
-.feed-item.type-note::before{background:var(--slate)}
-.feed-date{font-family:var(--mono);font-size:10px;color:var(--slate);padding-top:2px}
-.feed-main{min-width:0}
-.feed-type{
-  display:inline-block;margin-bottom:5px;font-family:var(--mono);
-  font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--slate);border:var(--rule);border-radius:2px;padding:2px 5px;
-}
-.feed-type.type-arena,.feed-type.type-release{color:var(--blue);border-color:#BFDBFE;background:var(--blue-soft)}
-.feed-type.type-note{color:var(--slate);background:var(--wash)}
-.feed-type.type-measured{color:var(--green);border-color:#A7F3D0;background:var(--green-soft)}
-.feed-type.type-index{color:var(--amber-ink);border-color:#FDE68A;background:var(--amber-soft)}
-.feed-title{
-  display:block;font-size:16px;font-weight:500;line-height:1.35;color:var(--navy);
-}
-.feed-title:hover{border-bottom:1px solid var(--blue)}
-.feed-main p{margin-top:4px;font-size:13px;line-height:1.5;color:var(--slate)}
 
 /* Index cards */
 .index-grid{
@@ -815,12 +779,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .gap-caption{font-size:15px}
   .gap-list li{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:15px 0}
   .gap-list .t{font-size:15px}
-  .feed-item{grid-template-columns:1fr;gap:4px;padding:15px 0}
-  .feed{padding-left:16px}
-  .feed-item::before{left:-19px;top:20px}
-  .feed-date{font-size:9px}
-  .feed-title{font-size:15px}
-  .feed-main p{font-size:12.5px}
   .steps{grid-template-columns:1fr}
   .step{padding:16px 0}
   .step-n{width:26px;height:26px}
@@ -1027,27 +985,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     </div>
   </section>
 
-  <section class="section" aria-labelledby="changelog-heading">
-    <div class="wrap section-grid">
-      <div class="section-number" aria-hidden="true">4.0</div>
-      <div class="section-body">
-        <div class="split">
-          <div class="split-head">
-            <h2 id="changelog-heading">What changed.</h2>
-            <p>Dated entries from the repositories. Newest first.</p>
-            <a class="all-updates" href="https://github.com/reckonresearch/reckon/blob/main/CHANGELOG.md">All updates &rarr;</a>
-          </div>
-          <ul class="feed">
-            <li class="feed-item type-arena"><div class="feed-date">Dec 5, 2026</div><div class="feed-main"><span class="feed-type type-arena">Arena</span><a class="feed-title" href="https://arena.reckonresearch.com/">Five dated price quotes added to Chip Arena.</a><p>Each quote now carries its date and source. A price without a date is not a price.</p></div></li><li class="feed-item type-note"><div class="feed-date">Nov 29, 2026</div><div class="feed-main"><span class="feed-type type-note">Note</span><a class="feed-title" href="https://github.com/reckonresearch/reckonresearch.github.io/commit/c9e7ec4">Audit notes rewritten for a first-time reader.</a><p>The audit note now separates what the run shows, what it does not, and where every figure comes from.</p></div></li><li class="feed-item type-release"><div class="feed-date">Nov 28, 2026</div><div class="feed-main"><span class="feed-type type-release">Release</span><a class="feed-title" href="https://github.com/reckonresearch/reckon/blob/main/CHANGELOG.md">berth audit ships.</a><p>A one-page audit note for one measured cell, with every figure checked against its source line.</p></div></li><li class="feed-item type-measured"><div class="feed-date">Nov 8, 2026</div><div class="feed-main"><span class="feed-type type-measured">Measured</span><a class="feed-title" href="https://github.com/reckonresearch/reckon/blob/main/data/measured/README.md">Seven measured cells consolidated.</a><p>420 traces across five accelerators and two models, with device or operator provenance on every cell.</p></div></li><li class="feed-item type-index"><div class="feed-date">Aug 3, 2026</div><div class="feed-main"><span class="feed-type type-index">Index</span><a class="feed-title" href="https://github.com/reckonresearch/reckonresearch.github.io/commit/8695f6d">The Placement Index opens.</a><p>Cost per million served tokens, one cell at a time, with measured and estimated values marked.</p></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" aria-labelledby="indexes-heading">
     <div class="wrap section-grid">
-      <div class="section-number" aria-hidden="true">5.0</div>
+      <div class="section-number" aria-hidden="true">4.0</div>
       <div class="section-body">
         <h2 id="indexes-heading">Three ways into the record.</h2>
         <div class="index-grid">
@@ -1090,7 +1031,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
   <section class="section" aria-labelledby="how-heading">
     <div class="wrap section-grid">
-      <div class="section-number" aria-hidden="true">6.0</div>
+      <div class="section-number" aria-hidden="true">5.0</div>
       <div class="section-body">
         <h2 id="how-heading">How it works.</h2>
         <div class="steps">
@@ -1121,7 +1062,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
   <section class="section" id="working-together" aria-labelledby="work-heading">
     <div class="wrap section-grid">
-      <div class="section-number" aria-hidden="true">7.0</div>
+      <div class="section-number" aria-hidden="true">6.0</div>
       <div class="section-body">
         <h2 id="work-heading">Work with us.</h2>
         <div class="offers">
@@ -1186,7 +1127,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
   <section class="section" aria-labelledby="faq-heading">
     <div class="wrap section-grid">
-      <div class="section-number" aria-hidden="true">9.0</div>
+      <div class="section-number" aria-hidden="true">8.0</div>
       <div class="section-body">
         <h2 id="faq-heading">Questions, answered.</h2>
         <div class="faq">
