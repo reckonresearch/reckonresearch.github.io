@@ -420,42 +420,6 @@ h2{
 .chart-foot a:hover{border-color:var(--slate)}
 .data-cards{display:none}
 
-/* Gap */
-.gap-grid{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:64px;align-items:start;margin-top:24px;
-}
-.gap-number{
-  padding-left:6px;
-  font-family:var(--mono);font-size:clamp(5.2rem,10vw,8.6rem);
-  line-height:.86;letter-spacing:-.09em;color:var(--amber);
-}
-.gap-number span{font-size:.42em;letter-spacing:-.02em;margin-left:2px}
-.gap-scale{display:grid;grid-template-columns:auto minmax(70px,1fr) auto;gap:14px;align-items:center;max-width:460px;margin-top:24px}
-.gap-end{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:12px;line-height:1.2;color:var(--paper)}
-.gap-end small{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(252,252,251,.55)}
-.gap-end.right{text-align:right}
-.gap-track{position:relative;height:3px;background:var(--blue-line)}
-.gap-track::before,.gap-track::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
-.gap-track::before{left:0}
-.gap-track::after{right:0}
-.gap-caption{
-  max-width:34ch;margin-top:20px;font-size:16px;line-height:1.5;color:var(--ink);
-}
-.gap-math{
-  margin-top:12px;font-family:var(--mono);font-size:10px;line-height:1.65;
-  color:var(--slate);
-}
-.gap-list{list-style:none;border-top:var(--rule)}
-.gap-list li{
-  display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;
-  padding:18px 0;border-bottom:var(--rule);align-items:baseline;
-}
-.gap-list .n{font-family:var(--mono);font-size:10px;color:var(--slate)}
-.gap-list .t{font-size:17px;line-height:1.45;color:var(--ink)}
-
-.gap-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-light);margin-bottom:10px}
-
 /* Index cards */
 .index-grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -648,7 +612,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .hero-grid{grid-template-columns:minmax(0,1fr) minmax(400px,.9fr);gap:40px}
   .record{padding:18px 18px 0}
   .section-grid{grid-template-columns:44px minmax(0,1fr);gap:24px}
-  .gap-grid{gap:40px}
   .split{gap:40px}
 }
 @media (max-width:900px){
@@ -661,8 +624,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .section{padding:68px 0}
   .section-grid{grid-template-columns:1fr;gap:12px}
   .section-number{padding-top:0}
-  .gap-grid{grid-template-columns:1fr;gap:32px}
-  .gap-number{font-size:clamp(5rem,16vw,7.4rem)}
   .split{grid-template-columns:1fr;gap:24px}
   .index-grid,.offers{grid-template-columns:1fr}
   .index-card,.offer{min-height:0}
@@ -747,11 +708,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .data-card dd{font-family:var(--mono);font-size:9px;color:var(--ink);text-align:right}
   .card-source{display:block;padding:0 12px 12px;font-family:var(--mono);font-size:8px;color:var(--navy);text-decoration:underline}
   .chart-foot{font-size:8px;padding:10px 12px}
-  .gap-number{font-size:clamp(4.6rem,20vw,6.8rem)}
-  .gap-label{font-size:8.5px}
-  .gap-caption{font-size:15px}
-  .gap-list li{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:15px 0}
-  .gap-list .t{font-size:15px}
   .steps{grid-template-columns:1fr}
   .step{padding:16px 0}
   .step-n{width:26px;height:26px}
@@ -777,7 +733,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .record-title{font-size:17px}
   .record-meta{font-size:7.5px}
   .record td.prov{font-size:7.5px}
-  .gap-number{font-size:4.4rem}
 }
 @media (max-width:340px){
   .record-head{gap:4px}
